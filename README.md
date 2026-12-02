@@ -1,0 +1,71 @@
+# VKS Signer App
+
+[Apache-2.0 license](LICENSE) · [Security reporting](SECURITY.md)
+
+Browser interface for a VKS signer node. The UI displays signer state and transaction intent, and lets an authorized operator approve or reject requests. It is not a signing backend or a substitute for cryptographic access rules: required participants must be enforced by the key's access structure, not just by UI policy.
+
+## Local development
+
+Install [mise](https://mise.jdx.dev/), then run from this repository:
+
+```sh
+mise install
+mise run install
+mise run mock
+```
+
+In a second terminal, run `mise run dev` and open `http://127.0.0.1:5188`. The finite synthetic [Mockoon demo](mock/README.md) listens on `127.0.0.1:18280/v1`; it does not perform real signing. Do not enter production credentials into the demo.
+
+On the connection screen, enter the node address without the final `/v1`, for example `https://signer.example.com`; the UI adds that API segment. Provision users and authentication on the signer separately. The UI uses signer sessions, including password/TOTP enrollment, verification and activation as required by server policy, not a shared node API key. A request returning 401 triggers session revalidation; the captured session is cleared only when its session probe also returns 401. Node addresses persist locally; authorization remains scoped to the captured node/session context.
+
+## Checks and generation
+
+```sh
+mise run check
+mise run vuln
+```
+
+`check` verifies client drift and boundaries, lints, type-checks, checks finite mock fixtures, builds once, and dry-runs Cloudflare packaging. It neither deploys nor publishes. `cloudflare:check` consumes an existing `dist` bundle: run `mise run build` first when invoking it separately.
+
+`mise run generate:api` fetches the full immutable `contractRef` commit from `https://github.com/vilna-io/vks-openapi.git` into a temporary Git repository and reads only `signer/public.gen.yaml`. No sibling checkout is required. `mise run verify:api` regenerates in a temporary tree and compares all generated files without rewriting the checkout. Missing or non-SHA inputs and acquisition failures fail explicitly. Generated files are committed, not manually edited.
+
+## Self-hosting
+
+`mise run build` produces static assets in `dist`. Runtime configuration comes from `public/runtime-config.js`. When starting the Docker image, set `SIGNER_API_URL` to the complete API base URL, including `/v1`. The portable Nginx image listens on port 8080:
+
+Distribute the entire `dist` directory: it includes the app's `LICENSE`, Vite's generated `THIRD-PARTY-NOTICES.md` for bundled dependencies, and full font copyright/OFL texts under `licenses/`. These notices are included in both Docker's static root and Cloudflare assets; build tools and private source/configuration are not copied into the notice output.
+
+```sh
+mise run docker:build
+docker run --rm -p 8080:8080 -e SIGNER_API_URL=https://signer.example.com/v1 vks-signer-app:local
+```
+
+Serve production UI and API over HTTPS. HTTP is for local development only; an HTTPS page cannot call an HTTP API. The signer must allow the exact UI origin through its CORS configuration, including `Authorization`, `Content-Type`, and `X-Signer-Activity` request headers where used. Requests omit browser cookies and reject redirects. Do not cache authentication or secret responses: preserve server `Cache-Control: no-store`, and exclude API/session responses from CDN and service-worker caching. Do not put secrets in static runtime configuration.
+
+Cloudflare uses `scripts/cloudflare-worker.mjs` and the generic asset configuration in `wrangler.toml`. `mise run preview` builds and serves local Worker assets. Configure your own domain separately when deploying; packaging checks do not upload or deploy.
+
+## Candidate image releases
+
+The manual **Release image** workflow builds and qualifies Linux AMD64 and ARM64 images on native runners. Supply a candidate version such as `v0.2.0-rc.1`; publication defaults to off. Qualification uses the selected source commit, checks unprivileged execution and OCI version/revision labels, extracts the complete `/usr/share/nginx/html` tree, compares its files against HTTP responses, exercises SPA routing and runtime configuration, and opens the node connection UI in Chromium.
+
+For the same local artifact interface (Docker Buildx and Chromium dependencies required):
+
+```sh
+npm install --prefix .local/release-browser --no-save --package-lock=false playwright@1.58.2
+.local/release-browser/node_modules/.bin/playwright install --with-deps chromium
+export RELEASE_VERSION=v0.2.0-rc.1 SOURCE_REVISION="$(git rev-parse HEAD)"
+export TARGET_ARCH=amd64 # Repeat with arm64; cross-architecture execution requires QEMU.
+export PLAYWRIGHT_MODULE="$PWD/.local/release-browser/node_modules/playwright/index.mjs"
+mise run release:build
+mise run release:qualify
+```
+
+Archives, checksums, extracted static trees and browser screenshots are under `.local/release/<arch>/`. Build from the clean source revision named by `SOURCE_REVISION`. The qualification command loads the saved archive, not a rebuilt image, and removes its temporary container afterward. Its output records host and target architecture; local cross-architecture runs are emulated.
+
+Only a successful default-branch run with `publish` enabled can enter the separate GHCR write-permission job. It downloads and verifies the checked archives, pushes those exact images under versioned architecture tags, then creates the versioned multi-platform index. Existing release tags are never intentionally overwritten; registry lookup errors fail closed. No `latest` tag, package publication, Cloudflare deployment or production configuration is involved.
+
+## Safety and contributions
+
+Approval consent is tied to the displayed intent and live request context. Expired sessions, changed intent, preparation failures, or display failures must not enable approval. Browser qualification must exercise these cases with synthetic transactions before production use.
+
+Submit focused changes with a reproduction and the relevant mise checks. Never include tokens, passwords, key shares, or real signing payloads in issues or fixtures. Report suspected vulnerabilities confidentially as described in [SECURITY.md](SECURITY.md), not in public issues.

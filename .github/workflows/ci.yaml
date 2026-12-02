@@ -1,0 +1,81 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      app: ${{ steps.paths.outputs.app }}
+      cloudflare: ${{ steps.paths.outputs.cloudflare }}
+      api: ${{ steps.paths.outputs.api }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT: ${{ github.event_name }}
+        run: node scripts/select-ci.mjs
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise run check:docs
+  app:
+    needs: select
+    if: needs.select.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise run install
+      - if: needs.select.outputs.api == 'true'
+        run: mise run verify:api
+      - run: mise run lint:boundaries
+      - run: mise run lint
+      - run: mise run type-check
+      - run: mise run test
+      - run: mise run mock:check
+      - run: mise run build
+      - if: needs.select.outputs.cloudflare == 'true'
+        run: mise run cloudflare:check
+  gate:
+    name: Gate
+    if: always()
+    needs: [select, docs, app]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          SELECTION: ${{ needs.select.result }}
+          DOCS: ${{ needs.docs.result }}
+          APP: ${{ needs.app.result }}
+          REQUIRED: ${{ needs.select.outputs.app }}
+          CLOUDFLARE: ${{ needs.select.outputs.cloudflare }}
+          API: ${{ needs.select.outputs.api }}
+        run: |
+          set -eu
+          test "$SELECTION" = success
+          test "$DOCS" = success
+          case "$REQUIRED:$CLOUDFLARE:$API" in
+            false:false:false|true:true:true|true:true:false|true:false:true|true:false:false) ;;
+            *) exit 1 ;;
+          esac
+          case "$REQUIRED:$APP" in
+            true:success|false:skipped) ;;
+            *) exit 1 ;;
+          esac

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Run every signer-app repository gate"
+set -eu
+
+mise run test
+mise run check:docs
+mise run verify:api
+mise run lint:boundaries
+mise run lint
+mise run type-check
+mise run build
+mise run mock:check
+mise run cloudflare:check

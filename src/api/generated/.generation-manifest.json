@@ -1,0 +1,917 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "account/account.ts",
+      "sha256": "c2728c81fff9937db980a258b486c794aa009aafa716d8c91795855b804c88d2"
+    },
+    {
+      "path": "audit-event/audit-event.ts",
+      "sha256": "5d13001ddaafc77b06d86edac2ebc61da576e0e6d3fb55d85adec16cea5682ff"
+    },
+    {
+      "path": "hub-pairing/hub-pairing.ts",
+      "sha256": "3179cf5aec16ec0f441f5947c311460f9f389e5cf9c7596c647985c57f171b13"
+    },
+    {
+      "path": "index.ts",
+      "sha256": "ea23389914f3cfdfe95f97c81247fc26a44a6b8d67480b3c93c98983b68353a3"
+    },
+    {
+      "path": "invitation/invitation.ts",
+      "sha256": "387e4136610e1553655c52a200030983bbb3c1cebdc6ca6e0e5f6ab3f332ca35"
+    },
+    {
+      "path": "local-auth/local-auth.ts",
+      "sha256": "f71aa87afd29c564b1bfee3b472133cdde41cd7ef9e8450fbe67057c6d2e2539"
+    },
+    {
+      "path": "models/aPIState.ts",
+      "sha256": "8060e39c0bbd3c20521184bcf9d2be6336bf75fdd6f29d0d744a56bd9781513f"
+    },
+    {
+      "path": "models/accessRule.ts",
+      "sha256": "5bc828a342217b7bfcc4c71527c628059cdd8f1f4b5b6b5cefb7df3295ae02ce"
+    },
+    {
+      "path": "models/account.ts",
+      "sha256": "8caf6bea3805417fae03dc61dffebaa9a2d387e74a24e22a10a1a8983048b7e7"
+    },
+    {
+      "path": "models/accountResponse.ts",
+      "sha256": "03d12b015bd6cb3f76a6527dfef6aab062b06e2943a298def263266aff9d2303"
+    },
+    {
+      "path": "models/accountSortParameter.ts",
+      "sha256": "4eeae6987a8dba85a0186df654b247cf6c0077edf88e8b9524fa90e8d0b3fbcb"
+    },
+    {
+      "path": "models/accountState.ts",
+      "sha256": "7e17ea2e8a3a2b416012784341e4f9af5ec06268074ad9b154f43dfdf6f3e5a5"
+    },
+    {
+      "path": "models/activateCurrentSessionRequest.ts",
+      "sha256": "2f305d78b0fc7d95452ee77ec078496b3ff5f9fc154ccf5e9fce6e432c56cf89"
+    },
+    {
+      "path": "models/activationRequiredSessionFlow.ts",
+      "sha256": "e0d5794e45da27ac08d14b85ba1c5098bd08997143c0349f93557fc8d93f5f4f"
+    },
+    {
+      "path": "models/activationRequiredSessionFlowState.ts",
+      "sha256": "e5b3d1612cdc615b74b2565a983daa8bd657bdf9a915664e4bfdce9ace2ef0de"
+    },
+    {
+      "path": "models/activationTOTP.ts",
+      "sha256": "f3322bb9b157fd2835b445ce97e90ad4f87cb81466fb929c24103f795b73e718"
+    },
+    {
+      "path": "models/addressFormat.ts",
+      "sha256": "4688ed44d81784ca1b83473d9e9bf8cd6d0d1b755db7ca57f0c2c251fbe8bb1d"
+    },
+    {
+      "path": "models/auditActor.ts",
+      "sha256": "0fd1dfba169c0f1d364d48c513498b6171560130b50f272c08b4dc95dbadc867"
+    },
+    {
+      "path": "models/auditEvent.ts",
+      "sha256": "1ade3eb8ef0d7ba6f64eb80551d6cfc53987bbc8c2c7d6286a7a2a800fb32803"
+    },
+    {
+      "path": "models/auditEventPayloadHash.ts",
+      "sha256": "461abf166dcdd3a391a718daf656d9dedc2aff79fd5766b1dd698558da1b0da0"
+    },
+    {
+      "path": "models/auditEventSortParameter.ts",
+      "sha256": "6ef5e35e3abd99e6e1992e41285487b0daeb3bb75850314bfce4200c1fef464d"
+    },
+    {
+      "path": "models/authSettings.ts",
+      "sha256": "ab169762d40f367e873833906cfc3d734adc62358d68fee8f6955b59c1f81edd"
+    },
+    {
+      "path": "models/authSettingsResponse.ts",
+      "sha256": "4507f7eac4789f08e3e45c91ee947a9a02d642fca16e4c348acb61c175be9268"
+    },
+    {
+      "path": "models/authenticatedSessionFlow.ts",
+      "sha256": "7f6ed5b84f4b6a91407a6ecf05e291e16dc5831107f00aedec1584449532119c"
+    },
+    {
+      "path": "models/authenticatedSessionFlowState.ts",
+      "sha256": "b9f58eef926104bb039f837f16da5d3c0ae55901a6918f25b2dcf46add6ef5ab"
+    },
+    {
+      "path": "models/beginHubPairingRequest.ts",
+      "sha256": "eb44456f74caa398442c2a1698740a758e1348b3b8915f455bef85cffea54dff"
+    },
+    {
+      "path": "models/beginHubPairingResponse.ts",
+      "sha256": "a7d31dd2b25beea50f36027e1278a12a834cda2ee2d1f1bc2d52aaa89bb9ad91"
+    },
+    {
+      "path": "models/bitcoinActionView.ts",
+      "sha256": "af182fd77a20d5d3a9dfd7ec59611f61deff521ce5f302d57ed90e3425d16812"
+    },
+    {
+      "path": "models/bitcoinActionViewKind.ts",
+      "sha256": "13e31ace6f1501c46a52e1c177452f1a47742131f55275e11209b25f9dd413b1"
+    },
+    {
+      "path": "models/bitcoinPrevoutAvailable.ts",
+      "sha256": "ecafd75e036ee8b27bbb78cc9cc1e30b7ec171dfe1023f111f561fce89706d5c"
+    },
+    {
+      "path": "models/bitcoinPrevoutAvailableStatus.ts",
+      "sha256": "5782fa00112f9553453382ec91808e29e5e83c7b5b36d418e52c2d1743515cd9"
+    },
+    {
+      "path": "models/bitcoinPrevoutContext.ts",
+      "sha256": "1a6876ce6962ff426ad124584ef5602695bc8672c3b17ae6441980ba307a3a6c"
+    },
+    {
+      "path": "models/bitcoinPrevoutContextKind.ts",
+      "sha256": "4c96df0f57b940597b563dd5f274192f971e589020fedd1f1cf8494ec90551d1"
+    },
+    {
+      "path": "models/bitcoinPrevoutNotFound.ts",
+      "sha256": "ee98ec426c9365267e3563ada7df3a490af34c5d582b8a5f9d109dab6f71dbb3"
+    },
+    {
+      "path": "models/bitcoinPrevoutNotFoundStatus.ts",
+      "sha256": "253ecb5c0065d5507c3bd1fa2af5407dabd114e9b43fa3bb2807b40417047979"
+    },
+    {
+      "path": "models/bitcoinPrevoutResult.ts",
+      "sha256": "c56716a9e5cb75a163ca1b10040c51ee58d99bb4a04bffd712cfc6266cc78fe8"
+    },
+    {
+      "path": "models/bitcoinPrevoutUnavailable.ts",
+      "sha256": "4804c8dd534a97ed64112f76c14d61e50a118fb7a9fcd0f1ecb1f276b4a958d8"
+    },
+    {
+      "path": "models/bitcoinPrevoutUnavailableReason.ts",
+      "sha256": "ad15372919ca9ab3d5d2c9d7a9cb9b7933fde92f2de6387c4054184925a09f72"
+    },
+    {
+      "path": "models/bitcoinPrevoutUnavailableStatus.ts",
+      "sha256": "91ae5ebe84539ecae1185b7ffb381fec503e7bc99e2a485a5f510ca51bf65697"
+    },
+    {
+      "path": "models/bitcoinTransactionView.ts",
+      "sha256": "a841c39eef13fa158d1bc6fe6c8d886a1a846603f9065086802ceb534cb3c9b1"
+    },
+    {
+      "path": "models/bitcoinTransactionViewFamily.ts",
+      "sha256": "5ef316e900de43da9c1081ec2c22cfacf68c8adf3db0432b95a269dd84f6e7f6"
+    },
+    {
+      "path": "models/bitcoinTransactionViewInput.ts",
+      "sha256": "4cc978371b4b754700ae6276e3b8da7dd872efc327d9019ec47f375d5fe0a59a"
+    },
+    {
+      "path": "models/bitcoinTransactionViewOutput.ts",
+      "sha256": "52166fbc9083b11bea3800acefad95936f48aa4b2bebbc98add902a8b3bccf0b"
+    },
+    {
+      "path": "models/chainFamily.ts",
+      "sha256": "c150d44eda81b8f5928bc85a912eb20ab00da2526d66f695642c6c4e13d7e75f"
+    },
+    {
+      "path": "models/changeMePasswordRequest.ts",
+      "sha256": "ddbaca8d1af217a88e2a6d0c0e729aa77f28c9d07858fa77f0f0f9c9a73ec965"
+    },
+    {
+      "path": "models/confirmMeTOTPSetupRequest.ts",
+      "sha256": "204fa42f61150dfecdffa4755209fc96c4b73f7e36e57727eb94c617443f24b0"
+    },
+    {
+      "path": "models/confirmation.ts",
+      "sha256": "6cba99a30e4429be78417638d4c7bfadfebe85bc1aeb9d0eeb1fa2fe923731fa"
+    },
+    {
+      "path": "models/conflictProblem.ts",
+      "sha256": "1e62090360cc0bf47d26f1dc3b1e410241f8dd7573f263a6c97ff85c1ddfe423"
+    },
+    {
+      "path": "models/conflictResponse.ts",
+      "sha256": "2f7ee6b5d04d85f1e1778e1e101e83088320c2f318ab3579e9b3d9e1a4e12010"
+    },
+    {
+      "path": "models/createSessionRequest.ts",
+      "sha256": "5bd6e2d654d0b7b84bd4afa5aa22eec06938f06124bc56c94b33e7de2ff0f6e9"
+    },
+    {
+      "path": "models/createUserRequest.ts",
+      "sha256": "f2e4a3491c56ae88db4453a924836557c5a64fb2872fa8d0eb2ecbc2cd84dd53"
+    },
+    {
+      "path": "models/decisionSource.ts",
+      "sha256": "ffae55572b4dc4e83861cb80bc24191173374a4c7cea139970df053983f23920"
+    },
+    {
+      "path": "models/deleteUserRequest.ts",
+      "sha256": "6a9c7dec6d0c6e6ee03d98bd66253515d5c0ee5528c3c89fb85be04aad13909b"
+    },
+    {
+      "path": "models/disableMeTOTPRequest.ts",
+      "sha256": "28be106d7d29dab75daffdec13be535fc1812cc385072b9c8f69814259f1313b"
+    },
+    {
+      "path": "models/eVMActionView.ts",
+      "sha256": "649fe13ceddd3d6e3c33268564da9ef645b67cb3a237d536f4f84d6f158c521a"
+    },
+    {
+      "path": "models/eVMAuthorizationHint.ts",
+      "sha256": "91452a54ef264ea87362c5a3d0d20ad3df00fa4b085e79ab2a42b4ebbd320643"
+    },
+    {
+      "path": "models/eVMAuthorizationTuple.ts",
+      "sha256": "8b78cbda9c940f02cb5279b51daada564184f12ab065d8717336ee83c65835a6"
+    },
+    {
+      "path": "models/eVMAuthorizationTupleYParity.ts",
+      "sha256": "57bd56c77fdd251e73ed98238b33601aa52e2d3551bd7897db02e265d0b6e089"
+    },
+    {
+      "path": "models/eVMBuiltTransaction.ts",
+      "sha256": "e41e97496a359ad8840b6c2ca289101d3b52f9f5b30760cad7ae9983855bfa74"
+    },
+    {
+      "path": "models/eVMBuiltTransactionType.ts",
+      "sha256": "c40261e81d8d5c1986f29986e9896fae4ca2e0d9206f5b66267961881c4e850c"
+    },
+    {
+      "path": "models/eVMContractCallEvent.ts",
+      "sha256": "690398cf75b65ac8b5e08b51994d3e7bbb9efaff0822a9c91c8379a55665d3cb"
+    },
+    {
+      "path": "models/eVMContractCallView.ts",
+      "sha256": "65ff935ba726e0e99860da58995dfcd988bca478c6c1af02f8ad997d8ac0525c"
+    },
+    {
+      "path": "models/eVMContractCallViewKind.ts",
+      "sha256": "fe1990252aca5a061788e97b3d24cbc3ae3d197c2dc947e34b93a7021b2263b9"
+    },
+    {
+      "path": "models/eVMDelegationEvent.ts",
+      "sha256": "c4091cc012a14cbb2d213edfa725f8c942f18e0c5096436bca2a1dd4d3ac2da0"
+    },
+    {
+      "path": "models/eVMDelegationView.ts",
+      "sha256": "6b84634d46ef375542c609f7e829ebd9cba9bfa5be9b0679917ffdf390baae4e"
+    },
+    {
+      "path": "models/eVMDelegationViewKind.ts",
+      "sha256": "d5453cff5a531fa15a4414aa8d98a7f265422a962da25eea437f2a023d4ed85d"
+    },
+    {
+      "path": "models/eVMERC20ApproveEvent.ts",
+      "sha256": "46c0c4af50b18f21da5b06721561944ee1ccb9abc6025fb32362f9aa13d9fcdf"
+    },
+    {
+      "path": "models/eVMERC20ApproveView.ts",
+      "sha256": "59bcf90fcd245fac6d000a6838af3200bc78f0837c69ac0cb1fbb38727a3d628"
+    },
+    {
+      "path": "models/eVMERC20ApproveViewKind.ts",
+      "sha256": "a3604f750e04d79bbe35fdf3b3ac0a086302a88178d7b318f72fe1d3069f6940"
+    },
+    {
+      "path": "models/eVMERC20TransferEvent.ts",
+      "sha256": "d27ccbe560ca86c9e4d8e60ba4bb2c3fcda83a72c22aade1dc9613b9be2da5ef"
+    },
+    {
+      "path": "models/eVMERC20TransferView.ts",
+      "sha256": "6391b8c276944ddae203036b46620d7c01210964353e849567e5fdda24b69b0b"
+    },
+    {
+      "path": "models/eVMERC20TransferViewKind.ts",
+      "sha256": "35eebcf59ee118ad069147267249b4d8dc599617add0079a215451e5a007c02f"
+    },
+    {
+      "path": "models/eVMPayment.ts",
+      "sha256": "23ed591bdac9e90c835f894e327c747aced61cb995b91233abedbc4950646a22"
+    },
+    {
+      "path": "models/eVMSelfPayment.ts",
+      "sha256": "ce705fff2eb230626ede74e1eaeb128479f508c0b7d67bbc52ae972d1dd0e0ed"
+    },
+    {
+      "path": "models/eVMSelfPaymentMode.ts",
+      "sha256": "4d3dbc6d75f84e052261d2b3ad1c3f2037f2bf83754dc1122769048d1d5da7ba"
+    },
+    {
+      "path": "models/eVMSponsorDelegationEvent.ts",
+      "sha256": "0affdff31a4c2a46b6c2ee55c483fffb8598681f34402b271e62aa652a8c7240"
+    },
+    {
+      "path": "models/eVMSponsorDelegationView.ts",
+      "sha256": "0daa11ea07aab695ef49e7e4a49c24833bf26227386820f6cb01f46dbdee9613"
+    },
+    {
+      "path": "models/eVMSponsorDelegationViewKind.ts",
+      "sha256": "3ee9eedbfb80892073926dbe40f83d9688ea0c364c1432a82ccab1ad37b48265"
+    },
+    {
+      "path": "models/eVMSponsorEnvelopeEvent.ts",
+      "sha256": "7d8662a00920532e5c2c0b88138b29e6142e62c212570ad0397be0efaf672c01"
+    },
+    {
+      "path": "models/eVMSponsorEnvelopeView.ts",
+      "sha256": "06873da0a876be4e153df0779a71fb022a8aa5a880cbd072ab93541b1111ec2a"
+    },
+    {
+      "path": "models/eVMSponsorEnvelopeViewKind.ts",
+      "sha256": "c9def1dcf80a5ec16fd0cefd8f91f924038a50a6438e860d7a15412f75c9d567"
+    },
+    {
+      "path": "models/eVMSponsoredPayment.ts",
+      "sha256": "da1ab505e1cddd98925af85443a104bebd0986857481be12c4c9c9b10197b912"
+    },
+    {
+      "path": "models/eVMSponsoredPaymentMode.ts",
+      "sha256": "74056cf29ddfbfeeee2cfa94d909c0eee22d6e9fa43dd01406c7b8a8a621350d"
+    },
+    {
+      "path": "models/eVMTransactionView.ts",
+      "sha256": "9c989c56846289fdb108cd5b4a3f15c183c4581eef2f390099e2598775a5752a"
+    },
+    {
+      "path": "models/eVMTransactionViewFamily.ts",
+      "sha256": "510a883ba06285c56e3e3dc28864e2ea419bc497e537888d9fe81f45a6a59a1b"
+    },
+    {
+      "path": "models/eVMTransferEvent.ts",
+      "sha256": "cd630c732aaff0248f1d00e807172bff975513025c37acf2cf3a3be19a5e11fa"
+    },
+    {
+      "path": "models/eVMTransferView.ts",
+      "sha256": "9f6ccf471009380a2ecad6c9b77db66d0a74732206869d966aa538a5224b8946"
+    },
+    {
+      "path": "models/eVMTransferViewKind.ts",
+      "sha256": "1732853b572f4163e9949d93502503719e9fa9af3907ccf806ecb42634d42de9"
+    },
+    {
+      "path": "models/enrollmentChallenge.ts",
+      "sha256": "195a7a27faae61d19dbd0f1ac79d60484cc35bebb22e213925801e2a0965f185"
+    },
+    {
+      "path": "models/fingerprint.ts",
+      "sha256": "bd4b7033bcd5531fb4e1f4fd39f21499b4eb973bfee85ca6afcd50feaaa3c14c"
+    },
+    {
+      "path": "models/forbiddenProblem.ts",
+      "sha256": "5c5465e695138fd41a692e41e7ba7ab09404a0a3c9eb22a5fa15ef65a141cf1c"
+    },
+    {
+      "path": "models/forbiddenResponse.ts",
+      "sha256": "32494ff95212bcf5757b2ac757402f1a68b08ea93b6cc15b0a97c2a8fe0256a3"
+    },
+    {
+      "path": "models/hash.ts",
+      "sha256": "2fcb995809ac98582b0178a56618af3a43ddaacf5ab6fbac6ebb0760b713a3ab"
+    },
+    {
+      "path": "models/historicalUnknownAuditActor.ts",
+      "sha256": "3296d152a048f8276c2ae5fff51dc2041197444b925e89e6c161feedf490bf2a"
+    },
+    {
+      "path": "models/historicalUnknownAuditActorKind.ts",
+      "sha256": "2345de14d68f43224d80eefae86abbc6a7b5a809b3fe4a20994a3c2b02d53779"
+    },
+    {
+      "path": "models/hubNameStatus.ts",
+      "sha256": "483c715635c21d3b793cae52bf022e3dbbc8d7b0cc7101f4241cb91f2be509a4"
+    },
+    {
+      "path": "models/hubPairing.ts",
+      "sha256": "255901c9a3cca5bee4ed0f8d2e2b300d9294817a1dfb0f7acb4b7e9b331b77c7"
+    },
+    {
+      "path": "models/hubPairingResponse.ts",
+      "sha256": "d77b3ebbeb238df357500e60cab7a23065dac563cd10a6ed3817141dba12d543"
+    },
+    {
+      "path": "models/hubPairingState.ts",
+      "sha256": "5b619ee4d3794083a164077b35fe71e16fee1fad4721f82a18ccb6c038b1cbb5"
+    },
+    {
+      "path": "models/humanAuditActor.ts",
+      "sha256": "86ce921a4c07ae576f047241d99ebe858af987fde9255bdf016fc44d9a536245"
+    },
+    {
+      "path": "models/humanAuditActorKind.ts",
+      "sha256": "2c60c6c9b2be594a3e1b4650197db7e5750d262f7e11fda39372e100cec00283"
+    },
+    {
+      "path": "models/index.ts",
+      "sha256": "80f8575be68ec5d2d49c19e37f4a0c8876a88b517dea9a1cc82d62993265ffb4"
+    },
+    {
+      "path": "models/invalidRequestProblem.ts",
+      "sha256": "6604635c1db291ad871040ec767e4ac6a9489978e7942e171fc79dc6538ae002"
+    },
+    {
+      "path": "models/invalidRequestResponse.ts",
+      "sha256": "89a265429e2c104df9aeae69a2af3d65b0cd684b8c7e97fdee61bcefac1acfcc"
+    },
+    {
+      "path": "models/invitationSortParameter.ts",
+      "sha256": "b8649b56fd24f6a8eebdd8bb4c0f7325cb79907fb7fc711be9807dd21290651d"
+    },
+    {
+      "path": "models/issuanceCacheControl.ts",
+      "sha256": "826237aa4ea11e1d48c07b9a85ebb998a21a3235bc22fdd5edd589459d4baf74"
+    },
+    {
+      "path": "models/limitParameter.ts",
+      "sha256": "884861f3955e4cdac7bfb1f760337f2aa422091753cdd8e83d96cdbadc57c8a9"
+    },
+    {
+      "path": "models/listAccountsParams.ts",
+      "sha256": "465f81c1ce56800f6b39c059b84993236d76ef24e37018dfec2a8b2877f1cd08"
+    },
+    {
+      "path": "models/listAccountsResponse.ts",
+      "sha256": "43ca726e33f8e21777a5f54b18bb05f88d0ccf4545f8f8d8453f5511eeaee914"
+    },
+    {
+      "path": "models/listAuditEventsParams.ts",
+      "sha256": "0e4c8d51d095ff9c38c61a7103b0ad0d7b90f8ef660215376e7f92c8c557c1a5"
+    },
+    {
+      "path": "models/listAuditEventsResponse.ts",
+      "sha256": "b3fb06b7a6b088e0bdf4c0dbcbbd008e9856453094f8fabe88619a7889c56aad"
+    },
+    {
+      "path": "models/listInvitationsParams.ts",
+      "sha256": "cf14c013fb7d6a084a096bbfd87b0609693478228620102c2333c1d4a1c8f36c"
+    },
+    {
+      "path": "models/listInvitationsResponse.ts",
+      "sha256": "826130161b4a4f7f6a13a29d49d403e315bed839e3092c7bcb57e65a3c73ad05"
+    },
+    {
+      "path": "models/listRPCSourcesResponse.ts",
+      "sha256": "1124a76c29c8307c76cf8ee95fc10f52f836fbf03d0b6e0831c6bf830436ae2b"
+    },
+    {
+      "path": "models/listTransactionsParams.ts",
+      "sha256": "ffcfb164fd527a9dd83954eb1ab5a52f7f02f8e8045ce58d8c7d339ba14e7406"
+    },
+    {
+      "path": "models/listTransactionsResponse.ts",
+      "sha256": "f252af55dcd0b3712b0882c0d6a8c8a731f6aa0e31207df5b0ac09663f617584"
+    },
+    {
+      "path": "models/listUsersParams.ts",
+      "sha256": "031660ddd9eba5d88ae826edee1ccb1b4aca86328df25da2667f9d698957cd46"
+    },
+    {
+      "path": "models/listUsersResponse.ts",
+      "sha256": "45cbf80ef974d96eb1291f1e309963b90e228973406905745aac0c5dfce2e5d6"
+    },
+    {
+      "path": "models/listVaultsParams.ts",
+      "sha256": "2e2797b462beec59dcd0434a9f0bae6be5454ec691d0691bc8e6e078e3b87f3b"
+    },
+    {
+      "path": "models/listVaultsResponse.ts",
+      "sha256": "af729e1e1ce5d2f8be60646c4211ab1b36b882de7e97f2a0ec86daa6ef1ac990"
+    },
+    {
+      "path": "models/login.ts",
+      "sha256": "19432d4d851bab22f7cbc7e2233ab16e8242d64145eb145be06be37c7f367907"
+    },
+    {
+      "path": "models/newPassword.ts",
+      "sha256": "c614e9d8b05528120d809b2c351d6031651c1e8bc617cfba15424b702fd63387"
+    },
+    {
+      "path": "models/notFoundProblem.ts",
+      "sha256": "60f68573bdb820e63613114b697e6f19d99f9372732f480af2614ae91b4ff3f9"
+    },
+    {
+      "path": "models/notFoundResponse.ts",
+      "sha256": "1af1d833fdd0fafdd89a912767309dd8d86483c5b9fb901221a2d6fb160808ca"
+    },
+    {
+      "path": "models/pageParameter.ts",
+      "sha256": "5cb30d094013610255c27bffd5a94af18359445ab065d1c2cf11a2ddb112cca0"
+    },
+    {
+      "path": "models/pager.ts",
+      "sha256": "7f36aed9cfc4778a41780c8a5b2387724a2f552f59995800965ad0e66b752b4f"
+    },
+    {
+      "path": "models/pairedHubPairing.ts",
+      "sha256": "4ecefc44f72fe0c2d3de4b38b5f778be82558e825fb70acd93fd5c795fb3006e"
+    },
+    {
+      "path": "models/pairedHubPairingState.ts",
+      "sha256": "573f12a0cf2f45dadd651a04388e50e6d37675e341836d21527cb8f4e7be2014"
+    },
+    {
+      "path": "models/password.ts",
+      "sha256": "ba4f51a8b2841c03d087e0e6a2d33f0353ec37f4ab21e6a7fc975745b3f35073"
+    },
+    {
+      "path": "models/passwordConfirmation.ts",
+      "sha256": "84c5bbd200db6a11ef7c1ea9e44ba29e37829ca80b08345c5158674335413815"
+    },
+    {
+      "path": "models/passwordConfirmationKind.ts",
+      "sha256": "bc8555e45eb09ef68a4acd5c8b63687719fe726fc3184642bc721e5feb8d1c1f"
+    },
+    {
+      "path": "models/pendingHubPairing.ts",
+      "sha256": "3b9ea364c3b6b6669539b45a39817417c4996b00f7468382dfda29810cd5abdd"
+    },
+    {
+      "path": "models/pendingHubPairingState.ts",
+      "sha256": "28fc5bb7b6b41aafb43e897951748aea5b68a2adf13b9c669bdb0f61fbac0d1d"
+    },
+    {
+      "path": "models/preconditionProblem.ts",
+      "sha256": "4582027564e8879ec6c38aabd73a5e9fb285db8956c2e56c028ce6dd63644e2a"
+    },
+    {
+      "path": "models/preconditionResponse.ts",
+      "sha256": "54ccdb2a22f7f5910a7ede0896c2eeb0d1a63aad8f7f3777e429ce5c6d0564b3"
+    },
+    {
+      "path": "models/problem.ts",
+      "sha256": "242fd614d9205b9714f3500072f1dfd71b8f0a46b8d648745cbddb1ae682bc06"
+    },
+    {
+      "path": "models/problemFieldsItem.ts",
+      "sha256": "3d01094c0e568f56265016c2fa7637280cc45482e13d7eb6a48841b24ee2a1bd"
+    },
+    {
+      "path": "models/problemResponse.ts",
+      "sha256": "47d7ece5530d5cdeae4cf1124a71ae355a2dcc6e4ee35d17a5b4c08b66eb1e50"
+    },
+    {
+      "path": "models/rPCSource.ts",
+      "sha256": "1b28fa327e127196eea2afbb391d21ffa669287498daaa6ea42f34991394fd51"
+    },
+    {
+      "path": "models/replaceRPCSourceRequest.ts",
+      "sha256": "c08194110b3fa0aed87432a389ec409870c29226fc0ed3786dfbc6bda3052d9f"
+    },
+    {
+      "path": "models/replaceRPCSourceRequestHeaders.ts",
+      "sha256": "92ea93dbc2667cd7526a0fbdeec6c8f59775cee5a3de58ca915d4187e2ffc08d"
+    },
+    {
+      "path": "models/resetUserAccessRequest.ts",
+      "sha256": "30fe774bd63af7b1f1e51c9814fe5aca8d4b66130b05e4e80793790966cd141b"
+    },
+    {
+      "path": "models/resultForm.ts",
+      "sha256": "ad4525ad26e39f9505412d72089820c35637a26b7b85b41656a0d38b9167843d"
+    },
+    {
+      "path": "models/session.ts",
+      "sha256": "4e379dc892ce684337be66b6740da63708613993d4df323a122735352f46079f"
+    },
+    {
+      "path": "models/sessionFlow.ts",
+      "sha256": "cece914c06dcbb5b0841f0abcb42fa1f499e2f587b38611f1d2bdc510da9a01a"
+    },
+    {
+      "path": "models/sessionIssued.ts",
+      "sha256": "edcf3fe70ef280a5042506aef5fc1b0caa1807cc36a3791a8aa5570a6d07b3e2"
+    },
+    {
+      "path": "models/sessionIssuedResponse.ts",
+      "sha256": "89c0633fcf1f63f5a9d375dfbd3c6274465ea0b7a263cea80440266e70489e94"
+    },
+    {
+      "path": "models/sessionResponse.ts",
+      "sha256": "c9ac36c094a58de45f3facabf5d6e869e0b6d0dd0a0ae9eafde373fef3517216"
+    },
+    {
+      "path": "models/sessionUser.ts",
+      "sha256": "2ed17aae31200745f37278636bb5a40fa9128311159b12ecafee23d0b26287aa"
+    },
+    {
+      "path": "models/settings.ts",
+      "sha256": "e83c74b944f2d26f1ea5e6892ba6b639aec332e11c4c1bbbf59e64e3799eea0c"
+    },
+    {
+      "path": "models/settingsResponse.ts",
+      "sha256": "645af44afac80867c4f9a53133c2930d34a09219cd4765bf03a91e403f99d9a8"
+    },
+    {
+      "path": "models/signerActivityParameter.ts",
+      "sha256": "67e9a96e3105421e0971c9912e374cea9a79531356186fbebd2a4157a68130dd"
+    },
+    {
+      "path": "models/status.ts",
+      "sha256": "d307badcba746628e7f3c6eacc94919166f979216a11aa472a1afa43e8b20ef7"
+    },
+    {
+      "path": "models/statusResponse.ts",
+      "sha256": "42ae2d4c8615c3a267120d2bd4d81960a1e9c9eebbeaa05725e0b40525b370b1"
+    },
+    {
+      "path": "models/systemAuditActor.ts",
+      "sha256": "71388eda2e2b12316863104e54d6aa6e3ad71743731d49df6303c7823dffa097"
+    },
+    {
+      "path": "models/systemAuditActorKind.ts",
+      "sha256": "c92f1b5a62b198e108f79f4299907222a245ba37721b0702116031c1677e88b7"
+    },
+    {
+      "path": "models/tOTPCode.ts",
+      "sha256": "8b27c510e63a94ff6566150418a0bad5b57857b6752d3498d8368f00aec7957b"
+    },
+    {
+      "path": "models/tOTPConfirmation.ts",
+      "sha256": "85247e8f2adb28b525adb1cd0ad9a3dbcd51629f573d4495ec39d8c94c602c31"
+    },
+    {
+      "path": "models/tOTPConfirmationKind.ts",
+      "sha256": "494ccf6f47f076544c8d44198d42444acf4ce26088bd971626749166105bb722"
+    },
+    {
+      "path": "models/tOTPPolicy.ts",
+      "sha256": "cb58d315ccf09ce5d89cb5d7a14b0c01ee6f06f414b08799012a3a49b09378ec"
+    },
+    {
+      "path": "models/tOTPRequiredSessionFlow.ts",
+      "sha256": "861e1b54d9a9d781b6c02582ad7bed2965375682380448914ea7a8213d662b1e"
+    },
+    {
+      "path": "models/tOTPRequiredSessionFlowState.ts",
+      "sha256": "74fca9f95791c89f8d59e33fc8f57780b6e7b818228e7a551e3a847c65922a14"
+    },
+    {
+      "path": "models/tOTPSetup.ts",
+      "sha256": "d2cd362cec03c35c696f597756e2098bdcc5ffa149519ad6ccb488ad02fb6f9a"
+    },
+    {
+      "path": "models/tOTPSetupRequiredSessionFlow.ts",
+      "sha256": "994affe94d01c0bf87123756afa2fb280b2e9a3a6bd5586c22c137182a57995f"
+    },
+    {
+      "path": "models/tOTPSetupRequiredSessionFlowState.ts",
+      "sha256": "c9e96b4c1dfbd67875c1c431aad90b415790f6b8c1344f52c3db5ce7ae1130f9"
+    },
+    {
+      "path": "models/tOTPSetupResponse.ts",
+      "sha256": "5d653db5feb68425c5283ca40b3f32b769581b1f8467db170672c535db08aea6"
+    },
+    {
+      "path": "models/temporaryCredentials.ts",
+      "sha256": "37f22a3da4be2564d47480bdf2659d8c673b4e24aafae092fc2e3296b7b6a2ab"
+    },
+    {
+      "path": "models/transaction.ts",
+      "sha256": "fa85afbbaa2672a62a5de7ce317513cb8154ba6a755a46c3a2175832438dc001"
+    },
+    {
+      "path": "models/transactionContext.ts",
+      "sha256": "9c34e4aa8dd8842eb2e65734f1a0a3f961035f19eb8f248e3ad75ddfc5d84b6a"
+    },
+    {
+      "path": "models/transactionContextItem.ts",
+      "sha256": "6431b2c9df9e40b12e473f716c91c64d7339b8eea5764fcad0951292bd5b4f58"
+    },
+    {
+      "path": "models/transactionDecision.ts",
+      "sha256": "2afc7795a6228b2f7295077a7a6f12b8f3a4afa3c8a9bed62104550513b66a5b"
+    },
+    {
+      "path": "models/transactionHash.ts",
+      "sha256": "9429db0d0d11fefbf4e0eb40375d1872bcf548b2d4229017421181b0e475af8d"
+    },
+    {
+      "path": "models/transactionResponse.ts",
+      "sha256": "a4f3892db47569c46e46fb71d09b53f9119010eb415b2f7676905ef8e4a1d933"
+    },
+    {
+      "path": "models/transactionSortParameter.ts",
+      "sha256": "2b522c5f9d594faf38a26d1b1b26e029aa8b9a0951cf81ffef75b13cbdac78fa"
+    },
+    {
+      "path": "models/transactionState.ts",
+      "sha256": "252fe8809da0be1fe514a0b50145a1c977fda3f7b9adf8881b620f9ee18c4645"
+    },
+    {
+      "path": "models/transactionStatesParameter.ts",
+      "sha256": "c457da489115dd786c34d60bfef5d2c0d53d1f3f8b57676ba1e8be84cfe693ac"
+    },
+    {
+      "path": "models/transactionView.ts",
+      "sha256": "195fc84eaeff0754a6e7a08763e8b2ea6be28a69383d8574761abb9ec9f75d93"
+    },
+    {
+      "path": "models/tronAccountCreateView.ts",
+      "sha256": "24a6adf2465167a5903e0cdcce0c09097a6749901aee6d68239d443a8a617711"
+    },
+    {
+      "path": "models/tronAccountCreateViewKind.ts",
+      "sha256": "95e2a497e07e4479c131fbaee4199a53e0d820fbb04d00c987a475f63489ea4a"
+    },
+    {
+      "path": "models/tronActionView.ts",
+      "sha256": "db697c7da51c5ad1ed568c5e4b4c270b0c8c850d1008f36a61bccdc0309573ea"
+    },
+    {
+      "path": "models/tronContractCallView.ts",
+      "sha256": "788746c040cd3398ce68538ccc2a86e5bd3802b6039a06ef9a2d292348c9140e"
+    },
+    {
+      "path": "models/tronContractCallViewKind.ts",
+      "sha256": "183558234a6190259f648fb3ba83f4cd13a3c0930479540299fb287179dd5f9f"
+    },
+    {
+      "path": "models/tronDelegateResourceView.ts",
+      "sha256": "f2312c8da368b6009e11beba444f5cd935c0edf575b792621ca4248aa8fdce62"
+    },
+    {
+      "path": "models/tronDelegateResourceViewKind.ts",
+      "sha256": "ddc0f2dd99bb7617d740479e57cf55caa0756c9ed46c7ae04eded5ea44c70e99"
+    },
+    {
+      "path": "models/tronDelegateResourceViewResource.ts",
+      "sha256": "fac0a99be8e4fb9452e6b825941cc744094c7ab071d0135d559fc2485ab40361"
+    },
+    {
+      "path": "models/tronStakeView.ts",
+      "sha256": "da7d465e9c9dcdddc6524d45634b7dfe3af0c34dbb2aff975793b6bc56e66683"
+    },
+    {
+      "path": "models/tronStakeViewKind.ts",
+      "sha256": "8a949d4a2bd686e355524ca7c836e12c45c495d3504a618c8b9ae2a87287837a"
+    },
+    {
+      "path": "models/tronStakeViewResource.ts",
+      "sha256": "0afa8c1d7b037747b231a453031c2a214ac165f5659780d5be6f3eee1803bd7e"
+    },
+    {
+      "path": "models/tronTRC20TransferView.ts",
+      "sha256": "bdd7de5f5a6cb10153b0af01b09807b5b6b16f46ef1f2f02eb43027e40de4f87"
+    },
+    {
+      "path": "models/tronTRC20TransferViewKind.ts",
+      "sha256": "2e00b5e89ff488ea649476fecd9286c4b5914ee7891d36af7791d00e7cd2b4db"
+    },
+    {
+      "path": "models/tronTransactionView.ts",
+      "sha256": "0ec90184d5e14c24543b5c78a8591d61036ccfb59a5719c68a0910c1ce913250"
+    },
+    {
+      "path": "models/tronTransactionViewFamily.ts",
+      "sha256": "75e58c7e7e569a798920ea70ee3ba3400e915d7ff85fd89664977395821cc955"
+    },
+    {
+      "path": "models/tronTransferView.ts",
+      "sha256": "f729611559afefd80f494e4cd6274d3ef27f6f07046cc8714c0fed548b76a352"
+    },
+    {
+      "path": "models/tronTransferViewKind.ts",
+      "sha256": "ed77c8d1952b4a31a5b02308c7c0ffa74ab6a75867f95812e69b980ed1603216"
+    },
+    {
+      "path": "models/tronUndelegateResourceView.ts",
+      "sha256": "f7b5a2ef4cd0616753aab44e91f945b8c4b933209df6456e3766b29665f76c3d"
+    },
+    {
+      "path": "models/tronUndelegateResourceViewKind.ts",
+      "sha256": "3e04d48780b6aa6a743bf94b2184ba9497bd32feed6679dd42741c14361d11cc"
+    },
+    {
+      "path": "models/tronUndelegateResourceViewResource.ts",
+      "sha256": "05fd13bf3f5ac6cc77fea8cd9172800e4844c96d1257596d220478d3dfc0a980"
+    },
+    {
+      "path": "models/tronUnstakeView.ts",
+      "sha256": "4bf1d5b83374f15d9d1923bbca87a399aa982e5adc6307fc42ecd38251f1f591"
+    },
+    {
+      "path": "models/tronUnstakeViewKind.ts",
+      "sha256": "9be2cc3d9fb897eb0676a27c361c5b42c01ab1fbdd7a3141c8425c3734dbca3d"
+    },
+    {
+      "path": "models/tronUnstakeViewResource.ts",
+      "sha256": "c0c082df47129cc0ba509b54a30e8ca05ced434c1a57470013ee89b9fb9227cf"
+    },
+    {
+      "path": "models/tronWithdrawUnstakedView.ts",
+      "sha256": "c032de6eec4e629a3970a8e9d0993ea074cc3e5db8523a4f2d0a88f848cfb731"
+    },
+    {
+      "path": "models/tronWithdrawUnstakedViewKind.ts",
+      "sha256": "de860c1ef630e810540163583939dcddf9196eb898dfb84a5dd500afc3820729"
+    },
+    {
+      "path": "models/unauthorizedProblem.ts",
+      "sha256": "ee7d333d2a72478d512d83fe881271fe62452920c9b900c6c499e4f618af7393"
+    },
+    {
+      "path": "models/unauthorizedResponse.ts",
+      "sha256": "accde1ef7059bef5c535e189265906a1768334e9c6dab8edb8ca7d84a5923441"
+    },
+    {
+      "path": "models/unavailableProblem.ts",
+      "sha256": "2911cc1b646a8e0d944dcda7409c85b325ef6689ae96a5adb7e0568c61aa7b09"
+    },
+    {
+      "path": "models/unavailableResponse.ts",
+      "sha256": "9e3a2e342116efb4720d392b21e6a6632c690067879374aab3e9f003b1bda155"
+    },
+    {
+      "path": "models/unpairedHubPairing.ts",
+      "sha256": "b34a35f96504e55ff68abcb5d0ef431d5573ff065b46ecb7ecb782d3a618f2cf"
+    },
+    {
+      "path": "models/unpairedHubPairingState.ts",
+      "sha256": "fa1880bd0bad943a5a51a0c66a9c94c5e5931dc523fbfe284d22511d51e6e049"
+    },
+    {
+      "path": "models/updateAuthSettingsRequest.ts",
+      "sha256": "4d1efb918028f9c2ac1b7bb76671e90ecd62c7f49bd0ce7c7b9774a53f23c437"
+    },
+    {
+      "path": "models/updateSettingsRequest.ts",
+      "sha256": "5afa3e04f016c7648e9cd1909a527c401cedf9d95ffebe0aa10d1b44eeda9c4f"
+    },
+    {
+      "path": "models/user.ts",
+      "sha256": "6e1525b109ac22072fb08d031eef3bb58749a0024fc65bf783f173f0a160a1d6"
+    },
+    {
+      "path": "models/userCredentialsIssued.ts",
+      "sha256": "24895a1b5154757481eb983ae5287d4ad85f8b0338560feb67f292409f6693c7"
+    },
+    {
+      "path": "models/userCredentialsIssuedResponse.ts",
+      "sha256": "25c3b2f615d709df95838b698de510209537485b3d5838b9bb0884d2f7b1425c"
+    },
+    {
+      "path": "models/userResponse.ts",
+      "sha256": "3ec64af5dfce8110ee2180bdea955e692394946c3026883633c0ea8d432905f1"
+    },
+    {
+      "path": "models/userRole.ts",
+      "sha256": "2207c1e4708cabe0d6ce9c97094f03ae9f275ab5fc851b2aaa283ef11582b78f"
+    },
+    {
+      "path": "models/userSortParameter.ts",
+      "sha256": "1827f5e6f56b7f5f715cfc9daab446425796318d7686ead933f43a949a8ca978"
+    },
+    {
+      "path": "models/userStatus.ts",
+      "sha256": "500423a87d14d3f9788f0f51b1b15a2cf05f0ba03d58bb5fd69e9d08b10087ec"
+    },
+    {
+      "path": "models/vault.ts",
+      "sha256": "8f8d7b2f89d4cd7b0a2cdc73c80f34b84dc6d590c7f28784d7912fb2acb77b5f"
+    },
+    {
+      "path": "models/vaultParticipant.ts",
+      "sha256": "80550b5aaf0db9aff084b4dd05b403fd3d0734d155ad6d6d2e21327d21ddaccc"
+    },
+    {
+      "path": "models/vaultResponse.ts",
+      "sha256": "be8806b04db22599d70ded04582e3a7ea0e299206f7860a755457892ff66fcbb"
+    },
+    {
+      "path": "models/vaultSortParameter.ts",
+      "sha256": "881b778cba31bf5748c36618b08b8f4f7885e5fc13aa7004d4726df5949ae2fc"
+    },
+    {
+      "path": "models/vaultState.ts",
+      "sha256": "92e86604ea8729bb0238322cc072e49a1e95645e975bf16a62a50858a4e5e65e"
+    },
+    {
+      "path": "models/vaultStatesParameter.ts",
+      "sha256": "c32cf83e19d2ce2d87a015a050629c37bd2b6e15ed1588aa98fbe099da4da325"
+    },
+    {
+      "path": "models/verifyCurrentSessionTOTPRequest.ts",
+      "sha256": "67b666864856393d83628f9fc91f05846f972718fb3f26ee10c64b31630bf09b"
+    },
+    {
+      "path": "settings/settings.ts",
+      "sha256": "9a24190e74b36cd8640e9bb36a735a1e2dcfb131fe4128350439fd8d02447101"
+    },
+    {
+      "path": "status/status.ts",
+      "sha256": "70fd837748e5a7cab40232a5a191a22d3699c1ecd4e7c2f8d2d046e6b1df409d"
+    },
+    {
+      "path": "transaction/transaction.ts",
+      "sha256": "0cd422a561a9b768457dbc3fe08b6cd77efe3a28103cfed1b719bea879e1cb7c"
+    },
+    {
+      "path": "vault/vault.ts",
+      "sha256": "2a26bac279a0c895bc2b37f879412690dcc86da66bb5e048e73819b33c517282"
+    }
+  ]
+}

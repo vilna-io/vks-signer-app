@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/* Dark theme is an attribute on <html>, set from React state; nothing is persisted. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Vilna design-system tokens mapped onto the shadcn variable names. */
+:root {
+  --background: #f1f0ef;
+  --foreground: #21201c;
+  --card: #fdfdfc;
+  --card-foreground: #21201c;
+  --popover: #fdfdfc;
+  --popover-foreground: #21201c;
+  --primary: #21201c;
+  --primary-foreground: #fdfdfc;
+  --secondary: #f5f5f3;
+  --secondary-foreground: #21201c;
+  --muted: #f5f5f3;
+  --muted-foreground: #63635e;
+  --accent: #3358d412;
+  --accent-foreground: #21201c;
+  --destructive: #dd4425;
+  --border: #e6e5e2;
+  --input: #e6e5e2;
+  --ring: #3358d4;
+  --brand: #3358d4;
+  --success: #3e9b4f;
+  --success-bg: #00970016;
+  --warning: #ab6400;
+  --warning-bg: #ffde001b;
+  --danger-bg: #dd442516;
+  --radius: 0.625rem;
+}
+
+[data-theme='dark'] {
+  --background: #111110;
+  --foreground: #eeeeec;
+  --card: #191918;
+  --card-foreground: #eeeeec;
+  --popover: #191918;
+  --popover-foreground: #eeeeec;
+  --primary: #eeeeec;
+  --primary-foreground: #191918;
+  --secondary: #222221;
+  --secondary-foreground: #eeeeec;
+  --muted: #222221;
+  --muted-foreground: #b5b3ad;
+  --accent: #2f62ff3c;
+  --accent-foreground: #eeeeec;
+  --destructive: #ec6142;
+  --border: #2a2a28;
+  --input: #2a2a28;
+  --ring: #5472e4;
+  --brand: #5472e4;
+  --success: #53b365;
+  --success-bg: #70fe8c1b;
+  --warning: #df8c1a;
+  --warning-bg: #ffde001b;
+  --danger-bg: #ec61421b;
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger-bg: var(--danger-bg);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-width: 320px;
+  }
+}

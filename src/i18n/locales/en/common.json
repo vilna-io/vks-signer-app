@@ -1,0 +1,108 @@
+{
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "ru": "Русский"
+  },
+  "claim": {
+    "order": "Fields are missing or out of order: format, addr and cert are required in exactly this order.",
+    "certificate": "The cert field must contain sha256: followed by 64 hexadecimal characters.",
+    "accountId": "The account ID in the claim must be a lowercase UUID.",
+    "fields": "The claim has no fields: format, addr and cert are required.",
+    "empty": "One of the fields (format, addr, cert) is empty.",
+    "prefix": "The claim must start with vilna://vks/v1/account/ — this is a v1 claim; no other version is accepted."
+  },
+  "state": {
+    "participationCompleted": "Signing participation completed",
+    "pendingDecision": "Awaiting decision",
+    "signing": "Signing",
+    "invited": "Invited",
+    "provisioning": "Provisioning",
+    "rejected": "Rejected",
+    "rejectedTransaction": "Rejected",
+    "signed": "Signed",
+    "approvedTransaction": "Approved",
+    "approved": "Approved",
+    "accepted": "Accepted",
+    "expired": "Expired",
+    "active": "Active",
+    "expiredTransaction": "Expired",
+    "failed": "Failed"
+  },
+  "result": {
+    "transaction": "transaction",
+    "ingredient": "ingredient"
+  },
+  "notFound": {
+    "summary": "This address does not belong to the node manager.",
+    "title": "Page not found",
+    "home": "Go to home"
+  },
+  "reconcile": {
+    "description": "Verify the operator’s address claim",
+    "title": "Address verification"
+  },
+  "clock": {
+    "noDeadlineTitle": "No deadline",
+    "closedTitle": "Window closed",
+    "expired": "expired",
+    "noDeadline": "no deadline",
+    "noDeadlineLabel": "no deadline",
+    "closedLabel": "window closed",
+    "remaining": "remaining",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "days_one": "{{count}} day",
+    "days_few": "{{count}} days",
+    "days_many": "{{count}} days",
+    "days_other": "{{count}} days"
+  },
+  "node": {
+    "drainingDescription": "The node process is stopping. Decisions may be rejected until it starts again.",
+    "drainingTitle": "Node is shutting down"
+  },
+  "navigation": {
+    "ownerOnly": "This page is available only to the node owner. Choose a working section from the menu.",
+    "main": "Main navigation",
+    "settings": "Settings",
+    "accessPolicy": "Access policy",
+    "users": "Users",
+    "transactions": "Transactions",
+    "vaults": "Vaults",
+    "title": "Navigation",
+    "audit": "Audit log",
+    "accounts": "Accounts",
+    "menu": "Menu"
+  },
+  "api": {
+    "transportFailure": "Signer API is unavailable. Check VITE_SIGNER_API_URL and that the local signer API is running."
+  },
+  "actions": {
+    "logoutNode": "Log out of node"
+  },
+  "clipboard": {
+    "manual": "Copy the value manually: the browser does not allow clipboard access outside a secure context.",
+    "unavailable": "Clipboard unavailable",
+    "copy": "Copy"
+  },
+  "list": {
+    "perPage": "Per page",
+    "ascending": "Ascending",
+    "descending": "Descending",
+    "sortBy": "Sort by {{field}}: {{direction}}"
+  },
+  "pagination": {
+    "navigation": "Pagination",
+    "next": "Next",
+    "previous": "Previous",
+    "raw": "page {{page}} of {{pages}} · total {{total}}",
+    "range": "{{from}}–{{to}} of {{total}}"
+  },
+  "theme": {
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
+  },
+  "loading": "Loading…",
+  "userMenu": {
+    "profile": "Profile"
+  }
+}

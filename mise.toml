@@ -1,0 +1,83 @@
+[tools]
+node = "26.14.0"
+
+[settings]
+lockfile = true
+
+[tasks.install]
+description = "Install dependencies exactly as the lockfile resolves them"
+run = "npm ci"
+
+[tasks."generate:api"]
+description = "Generate the client from the immutable signer OpenAPI commit"
+run = "npm run generate:api"
+
+[tasks."verify:api"]
+description = "Regenerate the signer API client and reject snapshot drift"
+run = "node scripts/normalize-generated-api.mjs --verify"
+
+[tasks."lint:boundaries"]
+description = "Enforce signer-app network and dependency boundaries"
+run = "node scripts/check-boundaries.mjs"
+
+[tasks.lint]
+description = "Run ESLint"
+run = "npm run lint"
+
+[tasks."type-check"]
+description = "Type-check the application and committed API client"
+run = "npm run type-check"
+
+[tasks.build]
+description = "Build the production bundle"
+run = "npm run build"
+
+[tasks."docker:build"]
+description = "Build the portable signer UI image (API URL is runtime configuration)"
+run = 'DOCKER_BUILDKIT=1 docker build --label org.opencontainers.image.revision={{ exec(command="git rev-parse HEAD") }} -t vks-signer-app:local .'
+
+[tasks."mock:generate"]
+description = "Generate the native Mockoon UI demo from its data seed"
+run = "node mock/generate.mjs"
+
+[tasks."mock:check"]
+description = "Check committed native configuration and finite fixture invariants"
+run = "node mock/generate.mjs --check"
+
+[tasks.mock]
+description = "Run native Mockoon signer demo on 127.0.0.1:18280/v1"
+depends = ["mock:generate"]
+run = "npm run mock"
+
+[tasks.dev]
+description = "Run the UI against the local Mockoon node"
+run = "VITE_SIGNER_API_URL=http://127.0.0.1:18280/v1 npm run dev -- --host 127.0.0.1 --port 5188 --strictPort"
+
+[tasks.vuln]
+description = "Audit all application and Mockoon dependencies, including development tools"
+run = "npm audit --audit-level=low"
+
+[tasks.preview]
+description = "Build and serve production Cloudflare assets locally on 127.0.0.1:5190"
+depends = ["build"]
+run = "npm exec -- wrangler dev --ip 127.0.0.1 --port 5190 --local --show-interactive-dev-session false"
+
+[tasks."cloudflare:check"]
+description = "Validate the existing production bundle for Cloudflare without deploying"
+run = "npm exec -- wrangler deploy --dry-run --outdir .local/cloudflare-dry-run"
+
+[tasks."check:docs"]
+description = "Check owned documentation links"
+run = "node scripts/check-docs.mjs"
+
+[tasks.test]
+description = "Exercise immutable generation input handling"
+run = "node --test scripts/contract-ref.test.mjs"
+
+[tasks."release:build"]
+description = "Build one candidate platform image and save its immutable archive"
+run = "node scripts/release-image.mjs build"
+
+[tasks."release:qualify"]
+description = "Load the candidate archive and check extracted assets, HTTP routes and browser UI"
+run = "node scripts/release-image.mjs qualify"

@@ -1,0 +1,132 @@
+name: Release image
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Candidate image version (vX.Y.Z or prerelease)
+        required: true
+        type: string
+      publish:
+        description: Publish qualified archives to GHCR
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-image-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      SOURCE_REVISION: ${{ github.sha }}
+      TARGET_ARCH: ${{ matrix.arch }}
+      ARTIFACT_DIR: .local/release/${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - run: mise run install
+      - run: mise run check
+      - run: mise run vuln
+      - name: Install isolated browser qualification tool
+        run: |
+          npm install --prefix "$RUNNER_TEMP/release-browser" --no-save --package-lock=false playwright@1.65.2
+          "$RUNNER_TEMP/release-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - run: mise run release:build
+      - run: mise run release:qualify
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/release-browser/node_modules/playwright/index.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-${{ matrix.arch }}
+          path: |
+            .local/release/${{ matrix.arch }}/image.tar
+            .local/release/${{ matrix.arch }}/image.sha256
+            .local/release/${{ matrix.arch }}/nodes.png
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: qualify
+    if: ${{ inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: image-*
+          path: release
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the qualified archives without rebuilding
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_TYPE: ${{ github.event.repository.owner.type }}
+          OWNER: ${{ github.repository_owner }}
+          GH_API_URL: ${{ github.api_url }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${REPOSITORY,,}"
+          owner_route=users
+          if [[ "$OWNER_TYPE" == Organization ]]; then owner_route=orgs; fi
+          package="${REPOSITORY#*/}"
+          package_status="$(curl --silent --show-error --output package-response --write-out '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "$GH_API_URL/$owner_route/$OWNER/packages/container/${package,,}")"
+          case "$package_status" in
+            404) ;; # Authenticated package absence permits the first publication.
+            200)
+              for suffix in '' -amd64 -arm64; do
+                if docker manifest inspect "$image:$RELEASE_VERSION$suffix" > /dev/null 2> registry-error; then
+                  echo "Refusing to overwrite $image:$RELEASE_VERSION$suffix" >&2
+                  exit 1
+                fi
+                if ! grep -Eiq 'manifest unknown|no such manifest' registry-error; then
+                  cat registry-error >&2
+                  exit 1
+                fi
+              done
+              ;;
+            *)
+              echo "Package lookup failed (HTTP $package_status)" >&2
+              cat package-response >&2
+              exit 1
+              ;;
+          esac
+          references=()
+          for arch in amd64 arm64; do
+            (cd "release/image-$arch" && sha256sum --check image.sha256)
+            docker load -i "release/image-$arch/image.tar"
+            docker tag "vks-signer-app:$RELEASE_VERSION-$arch" "$image:$RELEASE_VERSION-$arch"
+            push_output="$(docker push "$image:$RELEASE_VERSION-$arch")"
+            printf '%s\n' "$push_output"
+            if [[ ! "$push_output" =~ digest:\ (sha256:[0-9a-f]{64}) ]]; then
+              echo "Push did not return a manifest digest" >&2
+              exit 1
+            fi
+            references+=("$image@${BASH_REMATCH[1]}")
+          done
+          docker buildx imagetools create -t "$image:$RELEASE_VERSION" \
+            "${references[@]}"

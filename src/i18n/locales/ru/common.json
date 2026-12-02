@@ -1,0 +1,108 @@
+{
+  "language": {
+    "label": "Язык",
+    "en": "English",
+    "ru": "Русский"
+  },
+  "claim": {
+    "order": "Поля неполны или идут в другом порядке: нужны format, addr и cert ровно в этом порядке.",
+    "certificate": "Поле cert должно быть вида sha256: и 64 шестнадцатеричных символа.",
+    "accountId": "Идентификатор счёта в строке должен быть UUID в нижнем регистре.",
+    "fields": "В строке нет полей: нужны format, addr и cert.",
+    "empty": "Одно из полей (format, addr, cert) пустое.",
+    "prefix": "Строка должна начинаться с vilna://vks/v1/account/ — это строка-заявление версии v1, никакая другая версия не принимается."
+  },
+  "state": {
+    "participationCompleted": "Участие в подписании завершено",
+    "pendingDecision": "Ожидает решения",
+    "signing": "Подписывается",
+    "invited": "Приглашено",
+    "provisioning": "Подготовка",
+    "rejected": "Отклонено",
+    "rejectedTransaction": "Отклонена",
+    "signed": "Подписана",
+    "approvedTransaction": "Одобрена",
+    "approved": "Одобрено",
+    "accepted": "Принято",
+    "expired": "Истекло",
+    "active": "Активен",
+    "expiredTransaction": "Истекла",
+    "failed": "Ошибка"
+  },
+  "result": {
+    "transaction": "транзакция",
+    "ingredient": "ингредиент"
+  },
+  "notFound": {
+    "summary": "Этот адрес не принадлежит менеджеру узла.",
+    "title": "Такого экрана нет",
+    "home": "На главную"
+  },
+  "reconcile": {
+    "description": "Проверка строки-заявления оператора",
+    "title": "Сверка адреса"
+  },
+  "clock": {
+    "noDeadlineTitle": "Срок не задан",
+    "closedTitle": "Окно закрыто",
+    "expired": "срок истёк",
+    "noDeadline": "без срока",
+    "noDeadlineLabel": "срок не задан",
+    "closedLabel": "окно закрыто",
+    "remaining": "осталось",
+    "hoursMinutes": "{{hours}} ч {{minutes}} мин",
+    "days_one": "{{count}} день",
+    "days_few": "{{count}} дня",
+    "days_many": "{{count}} дней",
+    "days_other": "{{count}} дня"
+  },
+  "node": {
+    "drainingDescription": "Процесс узла останавливается. Решения могут отклоняться, пока он не будет запущен снова.",
+    "drainingTitle": "Узел завершает работу"
+  },
+  "navigation": {
+    "ownerOnly": "Эта страница доступна только владельцу узла. Выберите рабочий раздел в меню.",
+    "main": "Основная навигация",
+    "settings": "Настройки",
+    "accessPolicy": "Политика доступа",
+    "users": "Пользователи",
+    "transactions": "Транзакции",
+    "vaults": "Хранилища",
+    "title": "Навигация",
+    "audit": "Журнал",
+    "accounts": "Счета",
+    "menu": "Меню"
+  },
+  "api": {
+    "transportFailure": "Signer API недоступен. Проверьте VITE_SIGNER_API_URL и то, что локальный signer API запущен."
+  },
+  "actions": {
+    "logoutNode": "Выйти из узла"
+  },
+  "clipboard": {
+    "manual": "Скопируйте значение вручную: браузер не даёт доступ к буферу вне защищённого контекста.",
+    "unavailable": "Буфер обмена недоступен",
+    "copy": "Копировать"
+  },
+  "list": {
+    "perPage": "На странице",
+    "ascending": "По возрастанию",
+    "descending": "По убыванию",
+    "sortBy": "Сортировать по полю «{{field}}»: {{direction}}"
+  },
+  "pagination": {
+    "navigation": "Постраничная навигация",
+    "next": "Вперёд",
+    "previous": "Назад",
+    "raw": "страница {{page}} из {{pages}} · всего {{total}}",
+    "range": "{{from}}–{{to}} из {{total}}"
+  },
+  "theme": {
+    "switchToLight": "Включить светлую тему",
+    "switchToDark": "Включить тёмную тему"
+  },
+  "loading": "Загрузка…",
+  "userMenu": {
+    "profile": "Профиль"
+  }
+}

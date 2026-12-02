@@ -1,0 +1,28 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+node_modules
+dist
+*.local
+
+# Local environment values.
+.env
+.env.local
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?
+
+# Local worktrees.
+.worktrees/
+
+# Local generated data and packaging output.
+.local/
+
+# Local Wrangler runtime/cache.
+.wrangler/

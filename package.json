@@ -1,0 +1,66 @@
+{
+  "name": "vks-signer-app",
+  "private": true,
+  "version": "0.0.0",
+  "contractRef": "66c64287944075bfcad3f1d747c0be0f989d36c5",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "type-check": "tsc -b --noEmit",
+    "generate:api": "node scripts/generate-api.mjs",
+    "mock": "mockoon-cli start --data mock/signer.json --disable-admin-api --disable-log-to-file"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-router": "1.170.46",
+    "@vilna/vks-actions": "git+https://git@github.com/vilna-io/vks-core.git#27312343bcd6c3725ff82336eb04d4991609bedc::path:ts",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "i18next": "26.7.2",
+    "lucide-react": "1.85.0",
+    "qrcode.react": "4.2.0",
+    "radix-ui": "1.8.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "17.1.13",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@mockoon/cli": "9.10.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/eslint-plugin-query": "5.108.4",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "orval": "8.51.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "wrangler": "4.170.0"
+  },
+  "overrides": {
+    "@mockoon/cli": {
+      "@faker-js/faker": "10.6.0",
+      "@modelcontextprotocol/sdk": "1.32.2",
+      "handlebars": "4.7.10",
+      "qs": "6.17.1",
+      "zod": "4.6.7",
+      "joi": "18.3.2",
+      "http-proxy-middleware": "3.0.11"
+    },
+    "minimatch": "11.0.10",
+    "ws": "8.23.1"
+  }
+}
