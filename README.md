@@ -40,6 +40,8 @@ mise run docker:build
 docker run --rm -p 8080:8080 -e SIGNER_API_URL=https://signer.example.com/v1 vks-signer-app:local
 ```
 
+The Docker image identifies this application, its public source repository and Vilna LLC in its metadata. Release builds also record the application version and source commit.
+
 Serve production UI and API over HTTPS. HTTP is for local development only; an HTTPS page cannot call an HTTP API. The signer must allow the exact UI origin through its CORS configuration, including `Authorization`, `Content-Type`, and `X-Signer-Activity` request headers where used. Requests omit browser cookies and reject redirects. Do not cache authentication or secret responses: preserve server `Cache-Control: no-store`, and exclude API/session responses from CDN and service-worker caching. Do not put secrets in static runtime configuration.
 
 Cloudflare uses `scripts/cloudflare-worker.mjs` and the generic asset configuration in `wrangler.toml`. `mise run preview` builds and serves local Worker assets. Configure your own domain separately when deploying; packaging checks do not upload or deploy.

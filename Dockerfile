@@ -9,6 +9,11 @@ COPY src ./src
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+LABEL org.opencontainers.image.title="VKS Signer App" \
+      org.opencontainers.image.description="Web interface for VKS Signer" \
+      org.opencontainers.image.source="https://github.com/vilna-io/vks-signer-app" \
+      org.opencontainers.image.vendor="Vilna LLC" \
+      maintainer="Vilna LLC"
 USER root
 RUN apk add --no-cache \
       brotli-libs=1.2.1-r0 \
