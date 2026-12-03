@@ -31,14 +31,16 @@ mise run vuln
 
 ## Self-hosting
 
-`mise run build` produces static assets in `dist`. Runtime configuration comes from `public/runtime-config.js`. When starting the Docker image, set `SIGNER_API_URL` to the complete API base URL, including `/v1`. The portable Nginx image listens on port 8080:
+Run the published Docker image; no source build is required. Set `SIGNER_API_URL` to the complete API base URL, including `/v1`. The Nginx image listens on port 8080:
 
 Distribute the entire `dist` directory: it includes the app's `LICENSE`, Vite's generated `THIRD-PARTY-NOTICES.md` for bundled dependencies, and full font copyright/OFL texts under `licenses/`. These notices are included in both Docker's static root and Cloudflare assets; build tools and private source/configuration are not copied into the notice output.
 
 ```sh
-mise run docker:build
-docker run --rm -p 8080:8080 -e SIGNER_API_URL=https://signer.example.com/v1 vks-signer-app:local
+docker pull ghcr.io/vilna-io/vks-signer-app:latest
+docker run --rm -p 8080:8080 -e SIGNER_API_URL=https://signer.example.com/v1 ghcr.io/vilna-io/vks-signer-app:latest
 ```
+
+Keep the installation up to date by pulling `latest` and recreating the container. For source builds, `mise run build` produces `dist` and `mise run docker:build` produces `vks-signer-app:local`. Runtime configuration comes from `public/runtime-config.js`.
 
 The Docker image identifies this application, its public source repository and Vilna LLC in its metadata. Release builds also record the application version and source commit.
 
@@ -64,7 +66,7 @@ mise run release:qualify
 
 Archives, checksums, extracted static trees and browser screenshots are under `.local/release/<arch>/`. Build from the clean source revision named by `SOURCE_REVISION`. The qualification command loads the saved archive, not a rebuilt image, and removes its temporary container afterward. Its output records host and target architecture; local cross-architecture runs are emulated.
 
-Only a successful default-branch run with `publish` enabled can enter the separate GHCR write-permission job. It downloads and verifies the checked archives, pushes those exact images under versioned architecture tags, then creates the versioned multi-platform index. Existing release tags are never intentionally overwritten; registry lookup errors fail closed. No `latest` tag, package publication, Cloudflare deployment or production configuration is involved.
+Only a successful default-branch run with `publish` enabled can enter the separate GHCR write-permission job. It downloads and verifies the checked archives, pushes those exact images under versioned architecture tags, then creates the versioned multi-platform index. Docker metadata preserves the exact `v`-prefixed version and also tags normal releases (including `v0.x.y`) as `latest`; prereleases receive only their exact version tag. No extra version aliases are created. Existing version tags are never intentionally overwritten; registry lookup errors fail closed. No package publication, Cloudflare deployment or production configuration is involved.
 
 ## Safety and contributions
 
