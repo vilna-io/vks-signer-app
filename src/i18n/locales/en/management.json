@@ -89,7 +89,7 @@
   },
   "status": {
     "title": "Settings",
-    "connected": "Connected to hub",
+    "connected": "Paired with hub",
     "node": "Node",
     "hubName": "Name in hub directory",
     "nameStatus": "Name status",
@@ -228,9 +228,11 @@
       "refusedMinimum": "The node cannot work with the hub until it runs release {{release}} or later.",
       "mandatoryTitle": "Mandatory update scheduled",
       "mandatory": "The hub will stop accepting this release. Update the node.",
+      "mandatoryPassed": "The hub's deadline for this release, {{time}}, has passed. Update the node now.",
       "mandatoryUntil": "The hub stops accepting this release at {{time}}. Update the node before then.",
       "availableTitle": "A newer release is available",
       "available": "The hub still supports this release.",
+      "availablePassed": "The hub's support deadline for this release, {{time}}, has passed.",
       "availableUntil": "The hub supports this release until {{time}}.",
       "noAnswerTitle": "The hub has not answered yet",
       "noAnswer": "The support state is unknown until the hub answers this node. If this lasts, check the node's connection to the hub.",
@@ -240,9 +242,11 @@
     "command": {
       "title": "Update command",
       "run": "Run this in the node's deploy directory to update the signer to release {{release}}:",
-      "withUI": "This app is on release line {{app}}, not {{target}}. If the node's deploy also serves this app, update both with:",
+      "withUI": "This app is on release line {{app}}, behind {{target}}. If the node's deploy also serves this app, update both with the command below. The script refuses a UI release that does not exist with exactly this number.",
       "safety": "The script verifies the release image signature before changing anything and refuses to go below the running release.",
       "noTarget": "The hub names no release newer than the one this node runs, so there is no update command. Check the update instructions or contact the hub operator.",
+      "copy": "Copy update command",
+      "copyWithUI": "Copy update command for the signer and this app",
       "instructions": "Update instructions"
     },
     "policy": {

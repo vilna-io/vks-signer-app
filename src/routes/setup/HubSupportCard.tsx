@@ -4,15 +4,17 @@ import { useGetHubSupport } from '@/api/generated/status/status'
 import type { HubSupport, HubSupportPolicy } from '@/api/generated/models'
 import { successData } from '@/app/apiResponse'
 import { clockOf, useNow } from '@/app/clock'
-import { formatTimestamp } from '@/app/format'
+import { formatTimestamp, hasElapsed } from '@/app/format'
 import {
   hubSupportCardId,
   hubSupportQueryOptions,
   hubSupportState,
   knownHubSupportReason,
   minorLine,
+  shellNoticeKind,
   signerAndUIUpdateCommand,
   signerUpdateCommand,
+  uiLineBehind,
   updateInstructionsURL,
   updateTarget,
 } from '@/app/hubSupport'
@@ -37,6 +39,9 @@ const HUB_TEXT = 'min-w-0 break-words [overflow-wrap:anywhere]'
 // How the coordination Hub supports this node's release and, when it asks for
 // an update, the command the operator runs in the node's deploy directory. The
 // app never runs or schedules the update itself.
+// A command breaks only between its words, never inside a flag or a version.
+const COMMAND = '[word-break:normal] break-words whitespace-pre-wrap'
+
 export function HubSupportCard() {
   const { t } = useTranslation('management')
   const { context } = useSession()
@@ -117,6 +122,9 @@ function HubSupportDetails({ support }: { support: HubSupport }) {
 function StateNotice({ support }: { support: HubSupport }) {
   const { t } = useTranslation('management')
   const state = hubSupportState(support.state)
+  const now = useNow(support.supported_until !== undefined)
+  const deadline = support.supported_until
+  const passed = hasElapsed(deadline, now)
   if (state === 'update_required') {
     return (
       <Notice title={t('hubSupport.notice.refusedTitle')} tone="error">
@@ -128,13 +136,14 @@ function StateNotice({ support }: { support: HubSupport }) {
     if (support.update_required) {
       return (
         <Notice title={t('hubSupport.notice.mandatoryTitle')} tone="warning">
-          <p>{support.supported_until === undefined ? t('hubSupport.notice.mandatory') : t('hubSupport.notice.mandatoryUntil', { time: formatTimestamp(support.supported_until) })}</p>
+          <p>{deadline === undefined ? t('hubSupport.notice.mandatory') : t(passed ? 'hubSupport.notice.mandatoryPassed' : 'hubSupport.notice.mandatoryUntil', { time: formatTimestamp(deadline) })}</p>
         </Notice>
       )
     }
+    // The same condition that raises the shell notice turns this one to a warning.
     return (
-      <Notice title={t('hubSupport.notice.availableTitle')} tone="info">
-        <p>{support.supported_until === undefined ? t('hubSupport.notice.available') : t('hubSupport.notice.availableUntil', { time: formatTimestamp(support.supported_until) })}</p>
+      <Notice title={t('hubSupport.notice.availableTitle')} tone={shellNoticeKind(support, now) === 'deadline' ? 'warning' : 'info'}>
+        <p>{deadline === undefined ? t('hubSupport.notice.available') : t(passed ? 'hubSupport.notice.availablePassed' : 'hubSupport.notice.availableUntil', { time: formatTimestamp(deadline) })}</p>
       </Notice>
     )
   }
@@ -167,7 +176,7 @@ function Deadline({ observedAt, value }: { observedAt: string | undefined; value
   if (Number.isNaN(deadline)) return <>{time}</>
   if (deadline <= now) return <>{t('hubSupport.deadlinePassed', { time })}</>
   return (
-    <span className="flex max-w-xs flex-col gap-1.5">
+    <span className="flex w-fit flex-col gap-1.5">
       <span>{time}</span>
       <CountdownInline clock={clockOf(observedAt ?? '', value, now)} />
     </span>
@@ -177,9 +186,8 @@ function Deadline({ observedAt, value }: { observedAt: string | undefined; value
 function UpdateCommand({ support }: { support: HubSupport }) {
   const { t } = useTranslation('management')
   const target = updateTarget(support)
-  const appLine = minorLine(appRelease())
-  const targetLine = minorLine(target)
-  const withUI = appLine !== undefined && targetLine !== undefined && appLine !== targetLine
+  const app = appRelease()
+  const withUI = target !== undefined && uiLineBehind(app, target)
   const instructions = (
     <a className="text-brand font-medium underline-offset-4 hover:underline" href={updateInstructionsURL} rel="noopener noreferrer" target="_blank">
       {t('hubSupport.command.instructions')}
@@ -195,13 +203,13 @@ function UpdateCommand({ support }: { support: HubSupport }) {
         <>
           <p>{t('hubSupport.command.run', { release: target })}</p>
           <div className="bg-secondary rounded-lg px-4 py-3">
-            <CopyValue value={signerUpdateCommand(target)} />
+            <CopyValue className={COMMAND} label={t('hubSupport.command.copy')} value={signerUpdateCommand(target)} />
           </div>
           {withUI ? (
             <>
-              <p>{t('hubSupport.command.withUI', { app: appLine, target: targetLine })}</p>
+              <p>{t('hubSupport.command.withUI', { app: minorLine(app), target: minorLine(target) })}</p>
               <div className="bg-secondary rounded-lg px-4 py-3">
-                <CopyValue value={signerAndUIUpdateCommand(target)} />
+                <CopyValue className={COMMAND} label={t('hubSupport.command.copyWithUI')} value={signerAndUIUpdateCommand(target)} />
               </div>
             </>
           ) : null}
@@ -221,7 +229,7 @@ function PolicyTable({ currentLine, policy }: { currentLine: string | undefined;
       <SectionTitle>{t('hubSupport.policy.title')}</SectionTitle>
       <p className="text-muted-foreground text-sm">{t('hubSupport.policy.issuedAt', { time: formatTimestamp(policy.issued_at) })}</p>
       <div className="border-border overflow-hidden rounded-lg border">
-        <Table>
+        <Table className="min-w-[44rem]">
           <TableHeader className="bg-secondary">
             <TableRow>
               <TableHead>{t('hubSupport.policy.line')}</TableHead>

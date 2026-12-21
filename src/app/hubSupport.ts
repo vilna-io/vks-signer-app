@@ -45,8 +45,8 @@ export function minorLine(release: string | undefined): string | undefined {
 }
 
 // The release the update command targets: the Hub's latest release, or after a
-// refusal (which carries no latest release) the lowest release it accepts. A
-// target below the release this node announced is never offered: the Hub's
+// refusal (which carries no latest release) the lowest release it accepts. Only
+// a release newer than the one this node announced is offered: the Hub's
 // answer can pick among releases, but never lead the operator to a downgrade.
 // The update script verifies the signature and refuses a downgrade on its own.
 export function updateTarget(support: HubSupport): string | undefined {
@@ -55,7 +55,19 @@ export function updateTarget(support: HubSupport): string | undefined {
   const candidate = support.latest_release ?? (hubSupportState(support.state) === 'update_required' ? support.minimum_release : undefined)
   if (candidate === undefined) return undefined
   const order = compareReleases(candidate, announced)
-  return order !== undefined && order >= 0 ? candidate : undefined
+  return order !== undefined && order > 0 ? candidate : undefined
+}
+
+// Whether the command also updates this app: only when its minor line is below
+// the target's. Releases of both images share minor lines by convention, so a
+// lower line means the app is behind; an equal or higher line, or a development
+// build, never gets a UI target that could point downward.
+export function uiLineBehind(appVersion: string, target: string): boolean {
+  const app = minorLine(appVersion)
+  const next = minorLine(target)
+  if (app === undefined || next === undefined) return false
+  const order = compareReleases(`${app}.0`, `${next}.0`)
+  return order !== undefined && order < 0
 }
 
 export function signerUpdateCommand(target: string): string {
@@ -68,7 +80,7 @@ export function signerAndUIUpdateCommand(target: string): string {
 
 // The Hub's answer changes rarely, but the shell notice stays on screen for
 // as long as a page is open, so the read refreshes once a minute.
-export const hubSupportQueryOptions = { refetchInterval: 60_000 } as const
+export const hubSupportQueryOptions = { refetchInterval: 60_000, refetchIntervalInBackground: false } as const
 
 const NOTICE_WINDOW_MS = 72 * 3_600_000
 

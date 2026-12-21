@@ -41,12 +41,12 @@ const DECISION_TONES: Record<TransactionDecision, BadgeTone> = {
 }
 
 // Hub support states are an open string: `hubSupportState` maps every value
-// this app does not know to `unknown`, which is never shown as healthy.
+// this app does not know to `unknown`, which needs attention like a pending update.
 const HUB_SUPPORT_STATE_TONES: Record<HubSupportState, BadgeTone> = {
   supported: 'positive',
   update_available: 'pending',
   update_required: 'negative',
-  unknown: 'neutral',
+  unknown: 'pending',
 }
 
 export function hubSupportStateTone(state: string): BadgeTone {

@@ -40,7 +40,7 @@ export function NodeStatus({
 
       <Card className="gap-0 overflow-hidden py-0">
         <CardHeader className="bg-secondary border-border flex flex-row flex-wrap items-center gap-x-4 gap-y-2 border-b py-4">
-          <span className="bg-success size-2 rounded-full" />
+          <span className="bg-muted-foreground size-2 rounded-full" />
           <CardTitle className="text-base">{t('status.connected')}</CardTitle>
           <span className="text-muted-foreground text-sm">{t('status.connectedSince', { time: formatTimestamp(paired.paired_at) })}</span>
         </CardHeader>
