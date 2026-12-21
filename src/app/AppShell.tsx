@@ -3,12 +3,15 @@ import { OwnSignerContext } from '@/app/ownSigner'
 import { canAccessOwner, canAccessRoute } from '@/auth/roleAccess'
 import { useSession } from '@/auth/SessionProvider'
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Menu } from 'lucide-react'
 
 import { useListInvitations } from '@/api/generated/invitation/invitation'
-import { useGetStatus } from '@/api/generated/status/status'
+import { useGetHubSupport, useGetStatus } from '@/api/generated/status/status'
 import { successData } from '@/app/apiResponse'
+import { useNow } from '@/app/clock'
+import { formatTimestamp, hasElapsed } from '@/app/format'
+import { hubSupportCardId, hubSupportQueryOptions, shellNoticeKind } from '@/app/hubSupport'
 import { liveCollectionOptions } from '@/app/liveCollection'
 import { ReconcileSheetProvider } from '@/app/ReconcileSheetProvider'
 import { Badge } from '@/components/ui/badge'
@@ -60,6 +63,48 @@ function SideNav({ owner, paired, onNavigate }: { owner: boolean; paired: boolea
   )
 }
 
+const SHELL_NOTICE_TONES = {
+  refused: 'bg-danger-bg text-destructive',
+  deadline: 'bg-warning-bg text-warning',
+} as const
+
+// One line, on every page, while the Hub refuses this node's release or a
+// mandatory or close support deadline stands. It cannot be dismissed: it
+// disappears when the Hub's answer changes. The owner gets a link to the
+// support card in Settings; an operator cannot open Settings.
+function HubSupportNotice({ owner }: { owner: boolean }) {
+  const { t } = useTranslation('common')
+  const { context } = useSession()
+  const query = useGetHubSupport({ request: { context }, query: hubSupportQueryOptions })
+  const support = query.data ? successData(query.data).item : undefined
+  const now = useNow(support?.supported_until !== undefined)
+  const kind = support ? shellNoticeKind(support, now) : undefined
+  if (!support || !kind) return null
+
+  const deadline = support.supported_until
+  const description = kind === 'refused'
+    ? t('hubSupport.refusedDescription')
+    : deadline === undefined
+      ? t('hubSupport.mandatoryDescription')
+      : hasElapsed(deadline, now)
+        ? t('hubSupport.deadlinePassedDescription', { time: formatTimestamp(deadline) })
+        : t('hubSupport.deadlineDescription', { time: formatTimestamp(deadline) })
+
+  return (
+    <div className={`mb-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl px-4.5 py-3 ${SHELL_NOTICE_TONES[kind]}`}>
+      <span className="font-bold">{kind === 'refused' ? t('hubSupport.refusedTitle') : t('hubSupport.deadlineTitle')}</span>
+      <span>{description}</span>
+      {owner ? (
+        <Link className="font-semibold underline underline-offset-4" from="/nodes/$nodeKey" hash={hubSupportCardId} to="/nodes/$nodeKey/settings">
+          {t('hubSupport.open')}
+        </Link>
+      ) : (
+        <span>{t('hubSupport.askOwner')}</span>
+      )}
+    </div>
+  )
+}
+
 export function AppShell() {
   const { session, context } = useSession()
   const owner = canAccessOwner(session)
@@ -69,12 +114,12 @@ export function AppShell() {
 
   return (
     <OwnSignerContext.Provider value={item?.signer_id}>
-      <ShellFrame owner={owner} paired={owner ? paired : true} draining={item?.state === 'draining'} />
+      <ShellFrame owner={owner} paired={owner ? paired : true} draining={item?.state === 'draining'} notice={<HubSupportNotice owner={owner} />} />
     </OwnSignerContext.Provider>
   )
 }
 
-function ShellFrame({ owner, paired, draining = false }: { owner: boolean; paired: boolean; draining?: boolean }) {
+function ShellFrame({ owner, paired, draining = false, notice }: { owner: boolean; paired: boolean; draining?: boolean; notice?: ReactNode }) {
   const { t } = useTranslation('common')
   const { session } = useSession()
   // Route IDs come from the router's resolved matches, so its case, decoding
@@ -105,6 +150,7 @@ function ShellFrame({ owner, paired, draining = false }: { owner: boolean; paire
                 <span>{t('node.drainingDescription')}</span>
               </div>
             ) : null}
+            {notice}
             {routeAllowed ? <Outlet /> : <p role="alert">{t('navigation.ownerOnly')}</p>}
           </main>
         </div>

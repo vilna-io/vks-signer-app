@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
+import { HubSupportCard } from './HubSupportCard'
 import { hubNameStatusText } from './hubNameStatus'
 
 // Keep later read failures visible after this status screen has been selected.
@@ -66,6 +67,8 @@ export function NodeStatus({
         </CardContent>
 
       </Card>
+
+      <HubSupportCard />
     </section>
   )
 }

@@ -174,6 +174,7 @@ export const workSeed = {
   accounts: [account, tronAccount, bitcoinAccount],
   transactions: [...transactions, pending, opaque, ...tronTransactions, ...bitcoinTransactions],
   settings: { name: "Demo signer", max_accounts: 100, updated_at: now },
+  hubSupportSeed: "supported",
   rpcSources: { "bip122:000000000933ea01ad0ee984209779ba": { chain_gid: "bip122:000000000933ea01ad0ee984209779ba", source_id: "44444444-4444-4444-a444-444444444444" } },
   status: {
     state: "ready",
@@ -209,4 +210,91 @@ export const workSeed = {
       created_at: now,
     },
   ],
+};
+
+// Hub support answers, one per demo seed. Times are Mockoon templates relative
+// to the request, so deadlines stay in the future. Switch the served seed with
+// `PUT /v1/demo/hub-support/<name>`; the instance starts on "supported".
+const at = (shift) => `{{dateTimeShift ${shift}}}`;
+const policy = (current) => ({
+  issued_at: at("hours=-6"),
+  lines: [
+    { line: "0.14", released_at: "2026-10-01T09:00:00Z", supported_until: at("days=-2"), latest_patch: 4, detail: "Superseded by 0.15." },
+    { line: "0.15", released_at: "2026-11-20T09:00:00Z", latest_patch: 3, ...current },
+    { line: "0.16", released_at: at("days=-1"), latest_patch: 0 },
+  ],
+});
+// Exactly 256 bytes with no break opportunity, the contract's `detail` limit.
+export const unbrokenHubWord = "https://hub.example.invalid/notes/" + "a".repeat(256 - 34);
+export const markupHubText =
+  '<script>alert("hub")</script> <b>bold</b> **markdown** [link](https://example.invalid) &amp; <img src=x onerror=alert(1)>';
+export const hubSupportSeeds = {
+  supported: {
+    release_version: "0.16.0",
+    capabilities: ["transaction.sign.v1"],
+    hub_release_version: "0.16.2",
+    state: "supported",
+    latest_release: "0.16.0",
+    update_required: false,
+    observed_at: at("minutes=-2"),
+    policy: policy({}),
+  },
+  "no-answer": { state: "unknown", update_required: false },
+  "update-available": {
+    release_version: "0.15.1",
+    capabilities: ["transaction.sign.v1"],
+    hub_release_version: "0.16.2",
+    state: "update_available",
+    latest_release: "0.16.0",
+    supported_until: at("days=3 hours=2"),
+    update_required: false,
+    reason: "line_expired",
+    detail: "Release line 0.15 reaches the end of support. Move to 0.16.",
+    observed_at: at("minutes=-2"),
+    policy: policy({ supported_until: at("days=3 hours=2"), detail: "Ends after 0.16 has been out for a week." }),
+  },
+  "mandatory-patch": {
+    release_version: "0.15.1",
+    capabilities: ["transaction.sign.v1"],
+    hub_release_version: "0.16.2",
+    state: "update_available",
+    latest_release: "0.15.3",
+    supported_until: at("days=2"),
+    update_required: true,
+    reason: "patch_required",
+    detail: "0.15.3 fixes a signing session timeout. Earlier 0.15 patches are refused from the deadline.",
+    observed_at: at("minutes=-2"),
+    policy: policy({ minimum_patch: 3, minimum_patch_from: at("days=2") }),
+  },
+  refused: {
+    release_version: "0.14.4",
+    capabilities: ["transaction.sign.v1"],
+    state: "update_required",
+    minimum_release: "0.15.0",
+    update_required: true,
+    reason: "line_expired",
+    detail: "Release line 0.14 is no longer supported.",
+    observed_at: at("minutes=-2"),
+    policy: policy({}),
+  },
+  unrecognized: {
+    release_version: "0.16.0",
+    capabilities: ["transaction.sign.v1"],
+    state: "unknown",
+    update_required: false,
+    observed_at: at("minutes=-2"),
+  },
+  "hub-text": {
+    release_version: "0.15.1",
+    capabilities: ["transaction.sign.v1"],
+    hub_release_version: "0.16.2",
+    state: "update_available",
+    latest_release: "0.16.0",
+    supported_until: at("days=1"),
+    update_required: false,
+    reason: "<b>future_reason</b>",
+    detail: unbrokenHubWord,
+    observed_at: at("minutes=-2"),
+    policy: policy({ detail: markupHubText }),
+  },
 };
