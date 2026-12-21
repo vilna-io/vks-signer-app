@@ -4,7 +4,7 @@
  * VKS Signer API
  * HTTP API for local signer management with bearer authentication. The client supplies the signer instance's server URL.
  *
- * OpenAPI spec version: 0.14.0
+ * OpenAPI spec version: 0.15.0
  */
 
 export * from './accessRule';
@@ -44,6 +44,7 @@ export * from './bitcoinTransactionView';
 export * from './bitcoinTransactionViewFamily';
 export * from './bitcoinTransactionViewInput';
 export * from './bitcoinTransactionViewOutput';
+export * from './capability';
 export * from './chainFamily';
 export * from './changeMePasswordRequest';
 export * from './confirmation';
@@ -100,6 +101,10 @@ export * from './hubNameStatus';
 export * from './hubPairing';
 export * from './hubPairingResponse';
 export * from './hubPairingState';
+export * from './hubSupport';
+export * from './hubSupportPolicy';
+export * from './hubSupportPolicyLine';
+export * from './hubSupportResponse';
 export * from './humanAuditActor';
 export * from './humanAuditActorKind';
 export * from './invalidRequestProblem';
@@ -138,6 +143,7 @@ export * from './preconditionResponse';
 export * from './problem';
 export * from './problemFieldsItem';
 export * from './problemResponse';
+export * from './releaseVersion';
 export * from './replaceRPCSourceRequest';
 export * from './replaceRPCSourceRequestHeaders';
 export * from './resetUserAccessRequest';

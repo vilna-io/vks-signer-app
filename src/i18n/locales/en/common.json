@@ -104,5 +104,15 @@
   "loading": "Loading…",
   "userMenu": {
     "profile": "Profile"
+  },
+  "hubSupport": {
+    "refusedTitle": "The hub refuses this node's release.",
+    "refusedDescription": "The node cannot work with the hub until it is updated.",
+    "deadlineTitle": "Node update due.",
+    "mandatoryDescription": "The hub has scheduled a mandatory update of this release.",
+    "deadlineDescription": "The hub stops supporting this release at {{time}}.",
+    "deadlinePassedDescription": "The hub's support deadline for this release, {{time}}, has passed.",
+    "open": "Open hub support",
+    "askOwner": "Ask the node owner to update the node."
   }
 }

@@ -4,7 +4,7 @@
  * VKS Signer API
  * HTTP API for local signer management with bearer authentication. The client supplies the signer instance's server URL.
  *
- * OpenAPI spec version: 0.14.0
+ * OpenAPI spec version: 0.15.0
  */
 import type { Account } from './account';
 

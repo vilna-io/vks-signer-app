@@ -40,9 +40,25 @@ docker pull ghcr.io/vilna-io/vks-signer-app:latest
 docker run --rm -p 8080:8080 -e SIGNER_API_URL=https://signer.example.com/v1 ghcr.io/vilna-io/vks-signer-app:latest
 ```
 
-Keep the installation up to date by pulling `latest` and recreating the container. For source builds, `mise run build` produces `dist` and `mise run docker:build` produces `vks-signer-app:local`. Runtime configuration comes from `public/runtime-config.js`.
+Keep the installation up to date by pulling `latest` and recreating the container, or follow the self-hosting update path below. For source builds, `mise run build` produces `dist` and `mise run docker:build` produces `vks-signer-app:local`. Runtime configuration comes from `public/runtime-config.js`.
 
-The Docker image identifies this application, its public source repository and Vilna LLC in its metadata. Release builds also record the application version and source commit.
+### Verify the image
+
+Release images are signed by the **Release image** workflow of this repository. Check an image by digest with [cosign](https://docs.sigstore.dev/cosign/) before running it; the digest of each release is in that workflow run's job summary, and `docker buildx imagetools inspect ghcr.io/vilna-io/vks-signer-app:<version>` shows the digest of a tag:
+
+```sh
+cosign verify ghcr.io/vilna-io/vks-signer-app@sha256:<digest> \
+  --certificate-identity https://github.com/vilna-io/vks-signer-app/.github/workflows/release.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+A tag is a moving reference; verify the digest you actually run.
+
+### Self-hosting with a signer
+
+The signer's `deploy/` directory contains a Compose file that can run this UI next to the signer, and an update script that resolves a release tag to its digest, verifies the signature above, and pins the verified digest before restarting. Use that script to update the UI together with the signer. The UI image comes from the `SIGNER_UI_IMAGE` variable of the signer's Compose file; the script sets it to the verified digest, and you can set it yourself to run a specific release. See the signer's `deploy/` directory for the current files and instructions.
+
+The Docker image identifies this application, its public source repository and Vilna LLC in its metadata. Release builds also record the application version and source commit, and build the `MAJOR.MINOR.PATCH` version into the bundle; development and other builds report `0.0.0`.
 
 Serve production UI and API over HTTPS. HTTP is for local development only; an HTTPS page cannot call an HTTP API. The signer must allow the exact UI origin through its CORS configuration, including `Authorization`, `Content-Type`, and `X-Signer-Activity` request headers where used. Requests omit browser cookies and reject redirects. Do not cache authentication or secret responses: preserve server `Cache-Control: no-store`, and exclude API/session responses from CDN and service-worker caching. Do not put secrets in static runtime configuration.
 
@@ -55,7 +71,7 @@ The manual **Release image** workflow builds and qualifies Linux AMD64 and ARM64
 For the same local artifact interface (Docker Buildx and Chromium dependencies required):
 
 ```sh
-npm install --prefix .local/release-browser --no-save --package-lock=false playwright@1.58.2
+npm install --prefix .local/release-browser --no-save --package-lock=false playwright@1.65.2
 .local/release-browser/node_modules/.bin/playwright install --with-deps chromium
 export RELEASE_VERSION=v0.2.0-rc.1 SOURCE_REVISION="$(git rev-parse HEAD)"
 export TARGET_ARCH=amd64 # Repeat with arm64; cross-architecture execution requires QEMU.
@@ -66,7 +82,7 @@ mise run release:qualify
 
 Archives, checksums, extracted static trees and browser screenshots are under `.local/release/<arch>/`. Build from the clean source revision named by `SOURCE_REVISION`. The qualification command loads the saved archive, not a rebuilt image, and removes its temporary container afterward. Its output records host and target architecture; local cross-architecture runs are emulated.
 
-Only a successful default-branch run with `publish` enabled can enter the separate GHCR write-permission job. It downloads and verifies the checked archives, pushes those exact images under versioned architecture tags, then creates the versioned multi-platform index. Docker metadata preserves the exact `v`-prefixed version and also tags normal releases (including `v0.x.y`) as `latest`; prereleases receive only their exact version tag. No extra version aliases are created. Existing version tags are never intentionally overwritten; registry lookup errors fail closed. No package publication, Cloudflare deployment or production configuration is involved.
+Only a successful default-branch run with `publish` enabled can enter the separate GHCR write-permission job. It downloads and verifies the checked archives, pushes those exact images under versioned architecture tags, creates the versioned multi-platform index, then signs that index digest with keyless Sigstore signing (the job's GitHub OIDC identity) and prints the digest and the verify command in the job summary. Docker metadata preserves the exact `v`-prefixed version and also tags normal releases (including `v0.x.y`) as `latest`; prereleases receive only their exact version tag. No extra version aliases are created. Existing version tags are never intentionally overwritten; registry lookup errors fail closed. No package publication, Cloudflare deployment or production configuration is involved.
 
 ## Safety and contributions
 

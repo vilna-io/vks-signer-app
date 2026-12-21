@@ -54,6 +54,14 @@ owners and operators; it reports configured pairing, not current Hub connectivit
 GET status returns401 for absent/expired sessions and403 for valid limited flows. Expired or limited auth flows are simulated,
 not a substitute for real backend contract/security qualification.
 
+Hub support (`GET /v1/hub-support`) serves one of several seeds, `supported`
+by default: `no-answer` (`unknown` before the Hub's first answer),
+`update-available` (deadline in about three days), `mandatory-patch`,
+`refused`, `unrecognized` (`unknown` after an answer) and `hub-text` (markup-like
+Hub text and a 256-byte word). Select one with
+`curl -X PUT http://127.0.0.1:18280/v1/demo/hub-support/refused`; deadlines are
+relative to the request time.
+
 Stable vault/account/transaction IDs support saved detail links. Public hashes,
 addresses and public keys are synthetic display material; no private material
 is included.

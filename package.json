@@ -2,7 +2,7 @@
   "name": "vks-signer-app",
   "private": true,
   "version": "0.0.0",
-  "contractRef": "66c64287944075bfcad3f1d747c0be0f989d36c5",
+  "contractRef": "535f2accba103cc5ac6e2980daab7853f01e6bd2",
   "type": "module",
   "scripts": {
     "dev": "vite",

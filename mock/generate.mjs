@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { authRoutes, authState } from "./auth.mjs";
 import { workRoutes, workState } from "./work.mjs";
 import { route, response, uuid } from "./helpers.mjs";
+import { hubSupportSeeds, unbrokenHubWord } from "./seed.mjs";
 // Finite fixture invariants, independent of a running backend or testing framework.
 const idPattern =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -79,6 +80,18 @@ for (const transaction of workState.transactions) {
     assert.equal(transaction.state, "pending_decision");
     assert.equal(transaction.decision, undefined);
   }
+}
+// Hub support seeds stay inside the contract's text limits; the long word is
+// exactly the 256-byte `detail` maximum.
+assert.equal(Buffer.byteLength(unbrokenHubWord), 256);
+assert.equal(hubSupportSeeds.supported.state, "supported");
+for (const item of Object.values(hubSupportSeeds)) {
+  assert.equal(typeof item.update_required, "boolean");
+  if (item.detail !== undefined) assert(item.detail.length <= 256);
+  if (item.reason !== undefined) assert(item.reason.length <= 64);
+  for (const line of item.policy?.lines ?? [])
+    if (line.detail !== undefined) assert(line.detail.length <= 256);
+  if (item.state === "update_required") assert(item.minimum_release && !item.latest_release);
 }
 const routes = [
   ...authRoutes,

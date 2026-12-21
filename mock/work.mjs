@@ -1,5 +1,5 @@
 import { route, response, condition, list } from "./helpers.mjs";
-import { workSeed } from "./seed.mjs";
+import { hubSupportSeeds, workSeed } from "./seed.mjs";
 export const workState = workSeed;
 const token = `(replace (header 'Authorization') 'Bearer ' '')`;
 const session = `(dataRaw 'auth' (concat 'sessions.' ${token} '.session'))`;
@@ -205,3 +205,25 @@ for (const [path, collection, key, ownerOnly, actions] of [
     );
   }
 }
+
+// GET answers the selected Hub support seed; the demo-only PUT selects it.
+// Selection needs no session: it changes only what this local demo serves.
+workRoutes.push(
+  route("GET", "/hub-support", [
+    ...guards(),
+    ...Object.entries(hubSupportSeeds)
+      .filter(([name]) => name !== "supported")
+      .map(([name, item]) =>
+        response(200, JSON.stringify({ item }), {
+          rules: [condition(`{{data 'work' 'hubSupportSeed'}}`, name)],
+        }),
+      ),
+    response(200, JSON.stringify({ item: hubSupportSeeds.supported }), { default: true }),
+  ]),
+  route("PUT", "/demo/hub-support/:seed", [
+    response(404, problem(404, "entity.not_found", "Unknown Hub support seed"), {
+      rules: [condition(`{{#if (includes ' ${Object.keys(hubSupportSeeds).join(" ")} ' (concat ' ' (urlParam 'seed') ' '))}}true{{/if}}`, "true")].map((r) => ({ ...r, invert: true })),
+    }),
+    response(204, `{{setData 'set' 'work' 'hubSupportSeed' (urlParam 'seed')}}`, { default: true }),
+  ]),
+);

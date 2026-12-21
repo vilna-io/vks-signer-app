@@ -4,7 +4,7 @@
  * VKS Signer API
  * HTTP API for local signer management with bearer authentication. The client supplies the signer instance's server URL.
  *
- * OpenAPI spec version: 0.14.0
+ * OpenAPI spec version: 0.15.0
  */
 import {
   useQuery
@@ -24,6 +24,7 @@ import type {
 
 import type {
   ForbiddenResponse,
+  HubSupportResponse,
   InvalidRequestResponse,
   ProblemResponse,
   StatusResponse,
@@ -231,6 +232,184 @@ export const invalidateGetStatus = async (
   ): Promise<QueryClient> => {
 
   await queryClient.invalidateQueries({ queryKey: getGetStatusQueryKey() }, options);
+
+  return queryClient;
+}
+
+
+
+
+export type getHubSupportResponse200 = {
+  data: HubSupportResponse
+  status: 200
+}
+
+export type getHubSupportResponse400 = {
+  data: InvalidRequestResponse
+  status: 400
+}
+
+export type getHubSupportResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type getHubSupportResponse403 = {
+  data: ForbiddenResponse
+  status: 403
+}
+
+export type getHubSupportResponse503 = {
+  data: UnavailableResponse
+  status: 503
+}
+
+export type getHubSupportResponseDefault = {
+  data: ProblemResponse
+  status: Exclude<HTTPStatusCodes, 200 | 400 | 401 | 403 | 503>
+}
+
+export type getHubSupportResponseSuccess = (getHubSupportResponse200) & {
+  headers: Headers;
+};
+export type getHubSupportResponseError = (getHubSupportResponse400 | getHubSupportResponse401 | getHubSupportResponse403 | getHubSupportResponse503 | getHubSupportResponseDefault) & {
+  headers: Headers;
+};
+
+export type getHubSupportResponse = (getHubSupportResponseSuccess | getHubSupportResponseError)
+
+export const getGetHubSupportUrl = () => {
+
+
+
+
+  return `/hub-support`
+}
+
+/**
+ * Read how the coordination hub currently supports this signer's release: the release and capabilities the signer announced, the hub's last answer and the latest verified support policy. The data comes from the coordination hub, is verified with the hub key pinned at pairing, and is informational. Access: authenticated owner or operator. Limited sessions forbidden.
+ * @summary Get Hub support state
+ */
+export const getHubSupport = async ( options?: Parameters<typeof signerFetch>[1]): Promise<getHubSupportResponse> => {
+
+  return signerFetch<getHubSupportResponse>(getGetHubSupportUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetHubSupportQueryKey = () => {
+    return [
+    "getHubSupport"
+    ] as const;
+    }
+
+
+export const getGetHubSupportQueryOptions = <TData = Awaited<ReturnType<typeof getHubSupport>>, TError = InvalidRequestResponse | UnauthorizedResponse | ForbiddenResponse | UnavailableResponse | ProblemResponse>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHubSupport>>, TError, TData>>, request?: SecondParameter<typeof signerFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetHubSupportQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getHubSupport>>> = ({ signal }) => getHubSupport({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getHubSupport>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetHubSupportQueryResult = NonNullable<Awaited<ReturnType<typeof getHubSupport>>>
+export type GetHubSupportQueryError = InvalidRequestResponse | UnauthorizedResponse | ForbiddenResponse | UnavailableResponse | ProblemResponse
+
+
+/**
+ * Read how the coordination hub currently supports this signer's release: the release and capabilities the signer announced, the hub's last answer and the latest verified support policy. The data comes from the coordination hub, is verified with the hub key pinned at pairing, and is informational. Access: authenticated owner or operator. Limited sessions forbidden.
+ * @summary Get Hub support state
+ */
+export function useGetHubSupport<TData = Awaited<ReturnType<typeof getHubSupport>>, TError = InvalidRequestResponse | UnauthorizedResponse | ForbiddenResponse | UnavailableResponse | ProblemResponse>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHubSupport>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getHubSupport>>,
+          TError,
+          Awaited<ReturnType<typeof getHubSupport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof signerFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Read how the coordination hub currently supports this signer's release: the release and capabilities the signer announced, the hub's last answer and the latest verified support policy. The data comes from the coordination hub, is verified with the hub key pinned at pairing, and is informational. Access: authenticated owner or operator. Limited sessions forbidden.
+ * @summary Get Hub support state
+ */
+export function useGetHubSupport<TData = Awaited<ReturnType<typeof getHubSupport>>, TError = InvalidRequestResponse | UnauthorizedResponse | ForbiddenResponse | UnavailableResponse | ProblemResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHubSupport>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getHubSupport>>,
+          TError,
+          Awaited<ReturnType<typeof getHubSupport>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof signerFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Read how the coordination hub currently supports this signer's release: the release and capabilities the signer announced, the hub's last answer and the latest verified support policy. The data comes from the coordination hub, is verified with the hub key pinned at pairing, and is informational. Access: authenticated owner or operator. Limited sessions forbidden.
+ * @summary Get Hub support state
+ */
+export function useGetHubSupport<TData = Awaited<ReturnType<typeof getHubSupport>>, TError = InvalidRequestResponse | UnauthorizedResponse | ForbiddenResponse | UnavailableResponse | ProblemResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHubSupport>>, TError, TData>>, request?: SecondParameter<typeof signerFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Read how the coordination hub currently supports this signer's release: the release and capabilities the signer announced, the hub's last answer and the latest verified support policy. The data comes from the coordination hub, is verified with the hub key pinned at pairing, and is informational. Access: authenticated owner or operator. Limited sessions forbidden.
+ * @summary Get Hub support state
+ */
+export function useGetHubSupport<TData = Awaited<ReturnType<typeof getHubSupport>>, TError = InvalidRequestResponse | UnauthorizedResponse | ForbiddenResponse | UnavailableResponse | ProblemResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHubSupport>>, TError, TData>>, request?: SecondParameter<typeof signerFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetHubSupportQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+/**
+ * Read how the coordination hub currently supports this signer's release: the release and capabilities the signer announced, the hub's last answer and the latest verified support policy. The data comes from the coordination hub, is verified with the hub key pinned at pairing, and is informational. Access: authenticated owner or operator. Limited sessions forbidden.
+ * @summary Get Hub support state
+ */
+export const prefetchGetHubSupportQuery = async <TData = Awaited<ReturnType<typeof getHubSupport>>, TError = InvalidRequestResponse | UnauthorizedResponse | ForbiddenResponse | UnavailableResponse | ProblemResponse>(
+ queryClient: QueryClient,  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHubSupport>>, TError, TData>>, request?: SecondParameter<typeof signerFetch>}
+
+  ): Promise<QueryClient> => {
+
+  const queryOptions = getGetHubSupportQueryOptions(options)
+
+  await queryClient.query(queryOptions).catch(() => {});
+
+  return queryClient;
+}
+
+/**
+ * @summary Invalidates the {@link useGetHubSupport} query
+ */
+export const invalidateGetHubSupport = async (
+ queryClient: QueryClient,  options?: InvalidateOptions
+  ): Promise<QueryClient> => {
+
+  await queryClient.invalidateQueries({ queryKey: getGetHubSupportQueryKey() }, options);
 
   return queryClient;
 }
