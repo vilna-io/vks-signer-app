@@ -13,12 +13,13 @@ assert.match(revision ?? '', /^[a-f0-9]{40}$/)
 assert.ok(['amd64', 'arm64'].includes(arch))
 const directory = path.resolve(process.env.ARTIFACT_DIR ?? `.local/release/${arch}`)
 const archive = path.join(directory, 'image.tar')
+const release = version.slice(1).split('-')[0]
 const image = `vks-signer-app:${version}-${arch}`
 const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim()
 const digest = () => createHash('sha256').update(readFileSync(archive)).digest('hex')
 mkdirSync(directory, { recursive: true })
 if (process.argv[2] === 'build') {
-  docker('buildx', 'build', '--platform', `linux/${arch}`, '--load', '--provenance=false',
+  docker('buildx', 'build', '--platform', `linux/${arch}`, '--load', '--provenance=false', '--build-arg', `RELEASE_VERSION=${release}`,
     '--label', `org.opencontainers.image.version=${version}`, '--label', `org.opencontainers.image.revision=${revision}`, '-t', image, '.')
   docker('save', '-o', archive, image)
   writeFileSync(path.join(directory, 'image.sha256'), `${digest()}  image.tar\n`)

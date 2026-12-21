@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_SIGNER_API_URL?: string
+  readonly VITE_RELEASE_VERSION?: string
 }
 
 interface ImportMeta {
