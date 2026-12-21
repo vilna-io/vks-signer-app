@@ -36,12 +36,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 // cannot widen the card.
 const HUB_TEXT = 'min-w-0 break-words [overflow-wrap:anywhere]'
 
-// How the coordination Hub supports this node's release and, when it asks for
-// an update, the command the operator runs in the node's deploy directory. The
-// app never runs or schedules the update itself.
 // A command breaks only between its words, never inside a flag or a version.
 const COMMAND = '[word-break:normal] break-words whitespace-pre-wrap'
 
+// How the coordination Hub supports this node's release and, when it asks for
+// an update, the command the operator runs in the node's deploy directory. The
+// app never runs or schedules the update itself.
 export function HubSupportCard() {
   const { t } = useTranslation('management')
   const { context } = useSession()
